@@ -168,14 +168,17 @@ item: Seçili olan model bilgisi
 
     allowClear?: boolean;
 
+
+***
+
 #rtMultiSelect
 Çoklu seçim componenti.2 farklı modda çalışır.Normal mod ve filtre modu.
 
 ![enter image description here](https://dl.dropboxusercontent.com/u/31471810/coklusecim.PNG)
 
-> Eger modelProp bilgisi rt-multiselect üzerinde tanımlı ise directive normal modda,eger tanımlanmaz ise filtre modunda çalişacaktir
+> Eger [modelProp](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler/_edit#%C3%B6rnek-) bilgisi rt-multiselect üzerinde tanımlı ise directive normal modda,eger tanımlanmaz ise filtre modunda çalişacaktir
 > ####Normal Mod 
-> Eger ilişkisel tablolar için kullanılacaksa (Rol,KullancıRol tablolari gibi) ngModel bilgisi,map tablosunun istediği yapıda oluşur.CRUD sayfalarda kullanılır.Detay icin modelProp attr'une bakınız
+> Eger ilişkisel tablolar için kullanılacaksa (Rol,KullancıRol tablolari gibi) ngModel bilgisi,map tablosunun istediği yapıda oluşur.CRUD sayfalarda kullanılır.Detay icin [modelProp](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler/_edit#%C3%B6rnek-) attr'une bakınız
 > ####Filtre modu
 > Genellikle listeleme sayfalarında çoklu filtre'nin oluşturulması için kullanılır.Secilen itemler ngModel'e valueProp'ta tanımlanan property'ye göre "array" olarak bind edilir.Örnegin,yukarıdaki image'daki rt-multiselect için seçilen itemların id bilgisi 2,4,6 olsun.ngModel [2,4,6] şeklinde set edilir.
 
@@ -229,7 +232,8 @@ args :[ [IMultiSelectedEventArgs](https://github.com/BimarBilgiIslem/rota-spa/bl
 
 **[modelProp:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L57)** [Attr] Bu attr model ile map tablo arasındaki ilişkiyi gösteren property'nin adıdır.
 
-Örnek : Kullanıcı rollerini rt-multiselect ile göstermeye çalişalım.Rol tablosu id ve adi şeklinde alanlara sahip olsun.KullanıcıRol tablosuda id,kullanıcıId ve rolId bilgileri olsun.
+####örnek : 
+Kullanıcı rollerini rt-multiselect ile göstermeye çalişalım.Rol tablosu id ve adi şeklinde alanlara sahip olsun.KullanıcıRol tablosuda id,kullanıcıId ve rolId bilgileri olsun.
 
 Bu bilgilere göre rt-multiselect tanımı aşagidaki gibi olmalı
 
