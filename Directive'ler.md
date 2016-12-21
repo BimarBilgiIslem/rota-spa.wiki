@@ -361,3 +361,22 @@ Kullanımı aşagidaki gibidir.Verilen 2 değeri virgülden sonraki fractional p
      maxValue?: number;
 
 > Edukkan uygulamasındaki [rt-number kullanımı](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L81) incelenebilir
+
+
+***
+
+#rtForm
+
+HTML Form elementinin rota'daki karşılığıdır.
+Görevi ;
+
+ - Validasyon işlemleri
+ -  Angular child form validasyon fixleri
+ - HTML5 enter submit davranışını disable etmek
+
+
+###Attributes
+
+**[name:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtForm.ts#L2)** [Attr] Angular validasyonları için gerekli olan form name attribute'ü dür.Child formlar için [ng-form directive'](https://docs.angularjs.org/api/ng/directive/ngForm)i olarak render olur.
+
+> Varsayilan form name [rtForm](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/config/constants.ts#L106) dur.Child form lar icin name belirtmek validasyon için zorunludur.
