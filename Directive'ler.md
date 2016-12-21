@@ -331,3 +331,6 @@ date: Seçili olan tarih bilgisi
 **[maxDate:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDatePicker.ts#L23)** [Attr] Seçilebilecek üst tarih limitini belirtir.
 
       maxDate: Date;
+
+
+> Edukkan demo uygulamasındaki [rt-date-picker kullanımı](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L119) incelenebilir.
