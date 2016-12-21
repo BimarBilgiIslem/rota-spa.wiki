@@ -167,3 +167,104 @@ item: Seçili olan model bilgisi
 
 
     allowClear?: boolean;
+
+#rtMultiSelect
+Çoklu seçim componenti.2 farklı modda çalışır.Normal mod ve filtre modu.
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/coklusecim.PNG)
+
+> Eger modelProp bilgisi rt-multiselect üzerinde tanımlı ise directive normal modda,eger tanımlanmaz ise filtre modunda çalişacaktir
+> ####Normal Mod 
+> Eger ilişkisel tablolar için kullanılacaksa (Rol,KullancıRol tablolari gibi) ngModel bilgisi,map tablosunun istediği yapıda oluşur.CRUD sayfalarda kullanılır.Detay icin modelProp attr'une bakınız
+> ####Filtre modu
+> Genellikle listeleme sayfalarında çoklu filtre'nin oluşturulması için kullanılır.Secilen itemler ngModel'e valueProp'ta tanımlanan property'ye göre "array" olarak bind edilir.Örnegin,yukarıdaki image'daki rt-multiselect için seçilen itemların id bilgisi 2,4,6 olsun.ngModel [2,4,6] şeklinde set edilir.
+
+
+###Binding
+
+Bu component [rt-select](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtselect) üzerine kuruldugu için binding işlemleri için [rt-select binding](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#combobox-binding) bölümüne bakabilirsiniz
+
+###Attributes & Events
+
+**[onAdd:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L167)** [Event] Bu event listeye item eklerken çalışır.Event sonucunda resolved promise döndürülürse item listeye eklenir.Rejected promise döndürülürse item eklenmez.Eger reject promise datasi olarak string verilirse ekrana toastr olarak eklenememe sebebini basar. Örnek olarak edukkan uygulamasındaki [örneğe](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.controller.ts#L163) bakabilirsiniz.
+
+####Parametreler
+args :[ [IMultiSelectedEventArgs](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L12) ] Seçili olan item i içeren args bilgisi.
+
+*Return Value : Eklenebilme durumuna göre resolved veya rejected promise döndürmeli.*
+
+    onAdd: (args: IMultiSelectedEventArgs) => ng.IPromise<any>;
+
+**[onAdded:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L161)** [Event] Bu event item listeye eklendikten sonra çalışır.
+
+####Parametreler
+args :[ [IMultiSelectedEventArgs](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L12) ] Seçili olan item i içeren args bilgisi.
+
+ *Return Value : Void*
+ 
+     onAdded: (args: IMultiSelectedEventArgs) => void;
+
+**[onRemove:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L156)** [Event] Bu event listeden item silinirken çalışır.Eventin sonucuna göre,eger resolved promise döndürüse item silinir,rejected promise döndürülürse item silinmez.Rejected promise datasi olarak string verilirse toastr olarak hatayi ekrana basar.
+
+####Parametreler
+args :[ [IMultiSelectedEventArgs](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L12) ] Seçili olan item i içeren args bilgisi.
+
+*Return Value : Silinebilme durumuna göre resolved veya rejected promise döndürmeli.*
+
+    onRemove: (args: IMultiSelectedEventArgs) => ng.IPromise<any>;
+
+**[onRemoved:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L150)** [Event] Bu event listeden item silindikten sonra çalışır.
+
+####Parametreler
+args :[ [IMultiSelectedEventArgs](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L12) ] Seçili olan item i içeren args bilgisi.
+
+ *Return Value : Void*
+ 
+     onRemoved: (args: IMultiSelectedEventArgs) => void;
+
+
+**[hideButtons:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L171)** [Attr] Bu attr true olarak set edildiginde action buttonlar hide edilir.
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/hidebuttons.PNG)
+
+**[modelProp:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L57)** [Attr] Bu attr model ile map tablo arasındaki ilişkiyi gösteren property'nin adıdır.
+
+Örnek : Kullanıcı rollerini rt-multiselect ile göstermeye çalişalım.Rol tablosu id ve adi şeklinde alanlara sahip olsun.KullanıcıRol tablosuda id,kullanıcıId ve rolId bilgileri olsun.
+
+Bu bilgilere göre rt-multiselect tanımı aşagidaki gibi olmalı
+
+      <rt-multi-select items="vm.roller
+                       value-prop="id"                                         
+                       model-prop="rolId"                                         
+                       display-prop="adi"
+                       ng-model="vm.model.pazarlamaci"></rt-multi-select>
+                      
+Bu tanımla,eger id degeri 5 nolu rol'ü listeye ekledigimizde,yeni eklenen item (KullanıcıRol) model yapısı aşagidaki şekilde oluşacaktir
+ 
+
+     {
+    	 id:0,
+    	 rolId:5
+    	 modelState: 4 //Added
+     }
+  
+  Böylece herhangi başka map işlemi yapmadan,server'in istediği yapıda model bilgisini elde etmiş oluyoruz.
+
+**[selectionProp:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L61)** [Attr] Bu attr, item'ların yanında seçim radio buttonu nu gösterir.Value degeri,model üzerindeki secim yapılacak property'nin adı olmalıdır
+
+            <rt-multi-select items="vm.bkgService.users"
+                                 value-prop="id"                                 
+                                 model-prop="kullaniciId"
+                                 selection-prop="varsayilanMi"
+                                 display-prop="adi"                               
+                                 ng-model="vm.model.pazarlamaci"></rt-multi-select>
+Yukardaki örnekte,eger id degeri 5 nolu kullanıcyı sectigimizde,item model yapısı aşagidaki şekilde oluşacaktir.Secimi kaldirip başka item sectigimizde ise yeni secilen true digerleri false olucaktir
+
+    {
+    	id:0,
+    	kullanciId:5,
+    	varsayilanMi:true
+    	modelState:4//Added
+    }
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/hidebuttons.PNG)
