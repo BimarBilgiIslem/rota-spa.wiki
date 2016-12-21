@@ -176,9 +176,9 @@ item: Seçili olan model bilgisi
 
 ![enter image description here](https://dl.dropboxusercontent.com/u/31471810/coklusecim.PNG)
 
-> Eger [modelProp](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler/_edit#%C3%B6rnek-) bilgisi rt-multiselect üzerinde tanımlı ise directive normal modda,eger tanımlanmaz ise filtre modunda çalişacaktir
+> Eger [modelProp](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive'ler#%C3%B6rnek-) bilgisi rt-multiselect üzerinde tanımlı ise directive normal modda,eger tanımlanmaz ise filtre modunda çalişacaktir
 > ####Normal Mod 
-> Eger ilişkisel tablolar için kullanılacaksa (Rol,KullancıRol tablolari gibi) ngModel bilgisi,map tablosunun istediği yapıda oluşur.CRUD sayfalarda kullanılır.Detay icin [modelProp](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler/_edit#%C3%B6rnek-) attr'une bakınız
+> Eger ilişkisel tablolar için kullanılacaksa (Rol,KullancıRol tablolari gibi) ngModel bilgisi,map tablosunun istediği yapıda oluşur.CRUD sayfalarda kullanılır.Detay icin [modelProp](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive'ler#%C3%B6rnek-) attr'une bakınız
 > ####Filtre modu
 > Genellikle listeleme sayfalarında çoklu filtre'nin oluşturulması için kullanılır.Secilen itemler ngModel'e valueProp'ta tanımlanan property'ye göre "array" olarak bind edilir.Örnegin,yukarıdaki image'daki rt-multiselect için seçilen itemların id bilgisi 2,4,6 olsun.ngModel [2,4,6] şeklinde set edilir.
 
@@ -254,6 +254,8 @@ Bu tanımla,eger id degeri 5 nolu rol'ü listeye ekledigimizde,yeni eklenen item
   
   Böylece herhangi başka map işlemi yapmadan,server'in istediği yapıda model bilgisini elde etmiş oluyoruz.
 
+*Ayrıca edukkan demo uygulamaısndaki ilişkiliUrun tanımının rt-multiselect ile nasil yapıldığını [buradan](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L130) inceleyebilirsiniz*
+
 **[selectionProp:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L61)** [Attr] Bu attr, item'ların yanında seçim radio buttonu nu gösterir.Value degeri,model üzerindeki secim yapılacak property'nin adı olmalıdır
 
 Örnek olarak booking'e ait pazarlamaci bilgilerini ekliyoruz ve ayrıca varsayılan pazarlamacıyı secmek istiyoruz.BookingPazarlamaci tablomun yapısında "varsayilanMi" alanı mevcut."selectionProp" alanına bu field'i veriyoruz.
@@ -275,3 +277,6 @@ Eğer id degeri 5 nolu kullanıcıyı sectigimizde,item model yapısı aşagidak
     }
 
 ![enter image description here](https://dl.dropboxusercontent.com/u/31471810/multisecili.PNG)
+
+
+***
