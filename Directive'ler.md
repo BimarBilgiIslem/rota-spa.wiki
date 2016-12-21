@@ -23,6 +23,10 @@ rt-select directive'inde girilen text (keyword) bilgisinin length değeri eğer 
 **[on-fetch](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtSelect.interface.ts#L254) :**  *[Event]* Combobox modda sayfa açilirken (directive yüklenirken) çalışır ve dönen array / promise datası rt-select'in datasi olarak bind edilir.Eventi controller üzerinde veya api üzerinde tanımlayabilirsiniz.Edukkan örnegindeki kategorileri çeken [on-fetch methodu](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/kategori/kategori.api.ts#L15)
 
     onFetch: IItemsDataSourceMethod<Array<ISelectModel>>;
+
+####Parametreler
+params: [Object]  rtSelect üzerine tanımlanmış olan params attr'ü evente parametre olarak geçilir.(Opsiyonel)
+
 *Return Type: Array veya Promise olabilir.Promise datasi array olmali*
 
 **[items :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtSelect.interface.ts#L250)** *[Attr]* Eğer rt-select datası dinamik olarak yükenecekse bu attribute kullanılır.items her zaman **array** olmalıdır.Edukkan örneginde alt kategorileri dolduran [örneğe](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.controller.ts#L202)  bakabilirsiniz
@@ -51,6 +55,10 @@ rt-select directive'inde girilen text (keyword) bilgisinin length değeri eğer 
 *Return Type : Object olmalı*
 
 > **NOT**: on-get eventi *ComboBox* modda da çalışabilir.Eğer "id" si verilen model bilgisi rt-select items içinde bulanamaz ise ve on-get eventi tanımlı ise,on-get eventi çalışatırılarak ilgili id'li item çekmeye çalışılır.
+
+
+----------
+
 
 ####Diğer Attributes ve eventler
 
@@ -88,7 +96,7 @@ Aşagidaki örnekte ülke bayrağı ile beraber ülke adı listelenmektedir.
 
     minAutoSuggestCharLen: number;
 
-**[fireOnchange:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtSelect.interface.ts#L142)** Herhangi bir value atanmadan kullanılır.Eger rt-select üzerine bu attr tanımlanırsa,programaitk olarak yapılan value değişimlerinde de on-select eventi çalıştırılır.
+**[fireOnchange:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtSelect.interface.ts#L142)** Herhangi bir value atanmadan kullanılır.Eger rt-select üzerine bu attr tanımlanırsa,programatik olarak yapılan value değişimlerinde de on-select eventi çalıştırılır.
 
     fireOnchange?: boolean;
 
@@ -147,3 +155,15 @@ item: Seçili olan model bilgisi
 *Return Type:String*
 
      onStyle: (item: ISelectModel) => string;
+
+**[params:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtSelect.interface.ts#L272)** [Attr] Bu object on-fetch eventine ve newItemOptions da tanımlanan modal'a paramtere olarak geçilir.
+
+    params: any;
+
+
+**[allowClear:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtSelect.interface.ts#L183)** [Attr] Eger rt-select'in temizlenmesini engellemek istiyorsak bu attr'ü kullanabiliriz.
+
+> NOT: Bu attr model'i readonly yapmaz sadece kullanıcı tarafindan temizlenmesini engeller,programatik olarak rt-select temizlenebilir.
+
+
+    allowClear?: boolean;
