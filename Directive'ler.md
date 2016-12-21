@@ -280,3 +280,52 @@ Eğer id degeri 5 nolu kullanıcıyı sectigimizde,item model yapısı aşagidak
 
 
 ***
+
+#RtDatePicker
+
+Saat/Gün/Ay/Yıl seçim componenti.Farklı configurasyonlara göre farkli zaman birimlerini seçebilirsiniz
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/datepicker.PNG)
+
+Kullanımı basittir.
+
+    <rt-date-picker ng-model="vm.model.bkgTarihi"></rt-date-picker>
+
+şeklinde tanımlama yaparak yukarıdaki image'daki gibi bir picker elde ederiz.ngModel'e set edilen tarih her zaman ISO-8601 [javascript Date](http://www.w3schools.com/jsref/jsref_obj_date.asp) obje'sidir. 
+
+Picker'dan seçilen tarih bilgisinin formatı [rota global constants](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/config/constants.ts#L10) tanımlanmiştir.Eger değiştirilmesi isteniyor ise [config](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/config/config.ts#L31) üzerinden değiştirilebilir
+
+###Attributes & Events
+
+**[dateFormat:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDatePicker.ts#L10)** [Attr] Bu attr picker'in hangi zaman birimini seçeceğini ifade eder ve aşagidaki değerleri alır.
+
+    dateFormat: "day" | "time" | "month" | "year";
+
+ - **day** : Sadece gün seçimini listeler ve  seçer, zaman 00:00 olarak set edilir.
+ - **time** : Gün + zaman bilgisini listeler ve seçer.
+ - **month** : Sadece ay bilgisini listeler ve  seçer.
+ - **year** : Sadece yıl bilgisini secer
+
+**[minuteStep:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDatePicker.ts#L11)** [Attr] Zaman seçiminde saat/dakika adım bilgisinin aralığını ifade eder.Varsayilan [5](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/config/constants.ts#L17)'dir.
+
+
+> Not: Tüm proje genelinde minuteStep bilgisi değiştirilmek isteniyorsa config'den set edilebilir
+
+    minuteStep: number;
+
+
+**[onSelected:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDatePicker.ts#L20)** [Event] Tarih model bilgisi değiştigi zaman tetiklenen event.
+
+####Parametreler
+date: Seçili olan tarih bilgisi
+*Return type:Void*
+
+    onSelected: (date: any) => void;
+    
+
+**[minDate:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDatePicker.ts#L22)** [Attr] Seçilebilecek alt tarih limitini belirtir.
+
+      minDate: Date;
+
+**[maxDate:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDatePicker.ts#L23)** [Attr] Seçilebilecek üst tarih limitini belirtir.
+
+      maxDate: Date;
