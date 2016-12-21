@@ -281,10 +281,12 @@ Eğer id degeri 5 nolu kullanıcıyı sectigimizde,item model yapısı aşagidak
 
 ***
 
-#RtDatePicker
+#rtDatePicker
 
 Saat/Gün/Ay/Yıl seçim componenti.Farklı configurasyonlara göre farkli zaman birimlerini seçebilirsiniz
+
 ![enter image description here](https://dl.dropboxusercontent.com/u/31471810/datepicker.PNG)
+
 
 Kullanımı basittir.
 
@@ -302,8 +304,8 @@ Picker'dan seçilen tarih bilgisinin formatı [rota global constants](https://gi
 
  - **day** : Sadece gün seçimini listeler ve  seçer, zaman 00:00 olarak set edilir.
  - **time** : Gün + zaman bilgisini listeler ve seçer.
- - **month** : Sadece ay bilgisini listeler ve  seçer.
- - **year** : Sadece yıl bilgisini secer
+ - **month** : Sadece ay bilgisini listeler ve seçer.Gün ayın ilk gunu olarak,zaman 00:00 olarak set edilir.
+ - **year** : Sadece yıl bilgisini secer.Ay yılın ilk ayı,gün ayın ilk gunu olarak,zaman 00:00 olarak set edilir..
 
 **[minuteStep:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDatePicker.ts#L11)** [Attr] Zaman seçiminde saat/dakika adım bilgisinin aralığını ifade eder.Varsayilan [5](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/config/constants.ts#L17)'dir.
 
