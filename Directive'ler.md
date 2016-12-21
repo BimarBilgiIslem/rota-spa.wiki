@@ -252,13 +252,16 @@ Bu tanımla,eger id degeri 5 nolu rol'ü listeye ekledigimizde,yeni eklenen item
 
 **[selectionProp:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L61)** [Attr] Bu attr, item'ların yanında seçim radio buttonu nu gösterir.Value degeri,model üzerindeki secim yapılacak property'nin adı olmalıdır
 
+Örnek olarak booking'e ait pazarlamaci bilgilerini ekliyoruz ve ayrıca varsayılan pazarlamacıyı secmek istiyoruz.BookingPazarlamaci tablomun yapısında "varsayilanMi" alanı mevcut."selectionProp" alanına bu field'i veriyoruz.
+
+
             <rt-multi-select items="vm.bkgService.users"
                                  value-prop="id"                                 
                                  model-prop="kullaniciId"
                                  selection-prop="varsayilanMi"
                                  display-prop="adi"                               
                                  ng-model="vm.model.pazarlamaci"></rt-multi-select>
-Yukardaki örnekte,eger id degeri 5 nolu kullanıcyı sectigimizde,item model yapısı aşagidaki şekilde oluşacaktir.Secimi kaldirip başka item sectigimizde ise yeni secilen true digerleri false olucaktir
+Eğer id degeri 5 nolu kullanıcıyı sectigimizde,item model yapısı aşagidaki şekilde oluşacaktir.Secimi kaldirip başka item sectigimizde ise yeni secilen true digerleri false olucaktir
 
     {
     	id:0,
@@ -267,4 +270,4 @@ Yukardaki örnekte,eger id degeri 5 nolu kullanıcyı sectigimizde,item model ya
     	modelState:4//Added
     }
 
-![enter image description here](https://dl.dropboxusercontent.com/u/31471810/hidebuttons.PNG)
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/multisecili.PNG)
