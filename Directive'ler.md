@@ -360,4 +360,4 @@ Kullanımı aşagidaki gibidir.Verilen 2 değeri virgülden sonraki fractional p
 
      maxValue?: number;
 
-Edukkan uygulamasındaki [rt-number kullanımı](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L81) incelenebilir
+> Edukkan uygulamasındaki [rt-number kullanımı](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L81) incelenebilir
