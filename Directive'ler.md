@@ -373,6 +373,7 @@ Görevi ;
  - Validasyon işlemleri
  -  Angular child form validasyon fixleri
  - HTML5 enter submit davranışını disable etmek
+ - HTML5 validasyon'unun disable etmek
 
 
 ###Attributes
