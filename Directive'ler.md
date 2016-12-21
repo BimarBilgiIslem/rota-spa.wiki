@@ -334,3 +334,30 @@ date: Seçili olan tarih bilgisi
 
 
 > Edukkan demo uygulamasındaki [rt-date-picker kullanımı](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L119) incelenebilir.
+
+
+***
+
+#rtNumber
+
+Sayı girişlerinde kullanılan directive'dir.
+
+Kullanımı aşagidaki gibidir.Verilen 2 değeri virgülden sonraki fractional part'in kac basamakli olucagini ifade eder.
+
+    <input type="text" rt-number="2" ng-model="vm.model.birimFiyat" />
+
+###Attributes
+
+**[rtNumber:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtNumber.ts#L3)** [Attr] Virgülden sonraki fractional part kısmının basamak sayısıdır.Eger belirtilmez ise sadece tam sayı girişi yapılabilir.
+
+    rtNumber: number;
+
+**[minValue:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtNumber.ts#L4)** [Attr] Girişine izin verilen minumum değerdir.
+
+     minValue?: number;
+
+**[maxValue:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtNumber.ts#L5)** [Attr] Girişine izin verilen maximum değerdir.
+
+     maxValue?: number;
+
+Edukkan uygulamasındaki [rt-number kullanımı](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L81) incelenebilir
