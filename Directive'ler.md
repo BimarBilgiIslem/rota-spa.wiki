@@ -610,3 +610,53 @@ Raporu farkli tiplerde download eder veya pdf/rdf tipinde modal pencerede göste
 > Reporting işlemleri için Reporting servisinde bakmalısınız.
 
 ***
+
+#rtPanel
+
+Custom [Bootstrap Panel](http://www.w3schools.com/bootstrap/bootstrap_panels.asp) directive'idir.
+
+    <rt-panel title="Filtre Kriterleri" icon="filter">...</rt-panel>
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/panel.PNG)
+
+###Attributes
+
+**[title:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtPanel.ts#L5)** [Attr] Panel heading title bilgisi
+
+     title: string;
+
+> Eger rtHeader directive'i ile kullanılıyorsa,title h4 tagına **"panel-title"** class'ı verilmeli.
+
+
+**[titleI18n :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtPanel.ts#L6)** [Attr] Panel heading lozalized title bilgisi
+
+
+    titleI18n: string;
+
+Örnek
+
+    <rt-panel title-i18n="rota.filtre" icon="filter">...</rt-panel>
+
+
+**[color:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtPanel.ts#L41)** [Attr] Bootstrap panel color bilgisi.primary,info,success,warning,danger degerleri alabilir.Varsayılan default'tur.
+
+###Custom Header
+
+Header kısmını özelleştirmek istiyorsanız rt-panel içerisine rt-header directive'ini kullanmalısınız.
+
+Örnek
+
+    <rt-panel title-i18n="rota.filtre" icon="filter">
+    <rt-header>
+                        <h3 class="panel-title pull-left">
+                            <i class="fa fa-cubes"></i> {{::"portal.parametreler" | i18n}}
+                        </h3>
+                        <div class="pull-right">
+                            <a href class="btn btn-xs btn-info">
+                                <i class="fa fa-plus"></i> {{::"portal.yeniParametre" | i18n}}
+                            </a>
+                        </div>
+                        <div class="clearfix"></div>
+                    </rt-header>
+                    ...
+    </rt-panel>
