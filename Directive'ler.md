@@ -700,3 +700,15 @@ Panel header kısmını özelleştirmek istiyorsanız rt-panel içerisine rt-hea
 
 
 ***
+#rtEditor
+
+HTML RichEditor directive'idir,[ckEditor](http://ckeditor.com/) component'ini kullanmaktadır.Kullanımı aşagidaki gibidir.Herhangi bir custom attribute'u yoktur.
+
+ 
+
+    <rt-editor ng-model="vm.model.aciklama"></rt-editor>
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/editor.PNG)
+
+
+***
