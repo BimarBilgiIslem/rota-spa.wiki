@@ -872,3 +872,56 @@ Bu directive validation mesajini tooltip olarak ekrana basmak için kullanılır
 
 
 ***
+
+#rtValidator
+
+Bu directive Validators ([BaseCrudController](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/base/basecrudcontroller.ts) üzerindeki [IValidators](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L57)) servisi ile birlikte çalişıyor.Bu directive ile model değişimlerinde veya input blur eventinde asenkron validasyonlar ekleyebiliriz.Bu validasyonların sonucuna görede formu invalid yaparak,Kaydet & Kaydet&Devam gibi buttonlarida disable eder.
+
+> Edukkan uygulamasındaki [urunkoduKontrol validasyonunu](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L42) inceleyebilirsiniz
+
+###Attributes
+
+**[rtValidator:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/directives/rtValidator.ts#L3)** [Attr] [Validasyon item](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L27) üzerindeki validasyon [adi](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L35) bilgisi.
+
+Validasyon method yapısı aşagidaki gibi olmalı.
+
+    (args: IValidationArgs) => IP<IValidationResult> | IP<any>
+
+####Parametreler
+args : [ [IValidationArgs](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L19) ] Validasyon ile ilgili parametreler.
+
+*Return type : Promise.Promise datası [IValidationResult](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L6)* tipinde olmalı. Sonucun message/messageI18n validasyon sonuc bilgisi [rtCallout](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtcallout) directive'ine gonderilir.
+
+Örnek:
+
+*Validasyon* : Girilen shortcut bilgisinin başka menude atanıp/atanmadigini kontrol ediyor ve eger tanımlı ise hata veriyor
+CRUD Controller üzerindeki validators servisini kullanarak ilgili validasyonumuzu ekliyoruz.
+
+    this.validators.addValidation({ func: this.checkShortcut, name: "checkShortCutExists", triggerOn: TriggerOn.Blur });
+    
+
+  Controller üzerindeki vadidasyon methodu
+                
+
+    checkShortcut(args: IValidationArgs): ng.IPromise<IValidationResult> {
+        if (!this.common.isNullOrEmpty(args.modelValue)) {return this.menuApi.getList({ shortcut: args.modelValue, isActive: true }).then((menuler): ng.IPromise<IValidationResult> => {if (menuler.length && menuler[0].state !== this.model.state) {return this.common.rejectedPromise<IValidationResult>({ message: `Kisayol \'${menuler[0].menuName}\' menusunde kullanilmis` });                }
+            });}return this.common.promise();  
+             }    
+
+Rt-validator directive’ine çalişacak validasyon’unun adini veriyoruz
+
+    <input type="text" class="form-control" ng-model="vm.model.shortcut" rt-callout rt-validator="checkShortCutExists" />
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/validator.png)
+
+
+Validasyon *[triggerOn](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L101)* enum bilgisi  “TriggerOn.Blur” olduğu için input’tan ciktiktan sonra ilgili validasyon methodu çagirilacak ve rejected promise’inin data’sindan döndüğümüz [IValidationResult](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L6) obje’nin message veya messageI18N bilgisi kontrol üzerinde gözükecektir
+
+> Önemli : Validasyon methodu her durumda asenkron (promise) sonuc dondurmeli.
+
+
+
+ **Validasyon ile ilgili ayrıntılı bilgi almak için Validasyon bölümüne göz atmalısınız**
+
+
+***
