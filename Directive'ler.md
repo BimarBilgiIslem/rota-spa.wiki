@@ -187,6 +187,8 @@ item: Seçili olan model bilgisi
 
 Bu component [rt-select](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtselect) üzerine kuruldugu için binding işlemleri için [rt-select binding](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#combobox-binding) bölümüne bakabilirsiniz
 
+> **Önemli**:Bu directive'in datasi [IBaseListModel](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/interfaces.ts#L220)<> tipinde olmalidir
+
 ###Attributes & Events
 
 **[onAdd:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiSelect.interface.ts#L167)** [Event] Bu event listeye item eklerken çalışır.Event sonucunda resolved promise döndürülürse item listeye eklenir.Rejected promise döndürülürse item eklenmez.Eger reject promise datasi olarak string verilirse ekrana toastr olarak eklenememe sebebini basar. Örnek olarak edukkan uygulamasındaki [örneğe](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.controller.ts#L163) bakabilirsiniz.
@@ -739,5 +741,61 @@ degerlerini alabilir.
     maxSize?: number;
 
 > NOT : Eger modal içerisinden çagirilacaksa Dialogs servisinde **showFileUpload** methodu kullanılabilir
+
+***
+#rtMultiFileUpload
+
+Çoklu dosya upload işlemi için kullanılan directive'dir.Kullanımı aşagidaki gibidir.
+
+    <rt-multi-file-upload ng-model="vm.model.tarifeDosyalari"                                               
+    fileid-prop="dosyaId" on-uploaded="vm.fileUploaded(file)"                                                  download-link="/api/tarifeApi/viewfile"></rt-multi-file-upload>
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/coklufileupload.PNG)
+
+> **Önemli**:Bu directive'in datasi [IBaseListModel](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/interfaces.ts#L220)<> tipinde olmalidir
+
+###Attributes
+**[accept :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtFileUpload.ts#L4)** [Attr] HTML [input accept](http://www.w3schools.com/TAGs/att_input_accept.asp) parametresidir
+
+    <input accept="file_extension|audio/*|video/*|image/*|media_type">
+degerlerini alabilir.
+
+    accept?: string;
+
+**[fileidProp :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiFileUpload.ts#L4)** [Attr] rtMultiFileUpload directive'nin ngModel bilgisindeki "*fileId*" ye karşilik gelen property bilgisi.
+
+     fileidProp?: string;
+
+**[downloadLink:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiFileUpload.ts#L9)** [Attr] Upload edilen dosyaları download etmek için sever tarafındaki url bilgisidir.
+
+    download-link="/api/tarifeApi/viewfile"
+şeklindeki bir tanımlamada,3 nolu id'li dosya linki üzerine tıklandiginda ;
+
+    http://api/tarifeApi/viewfile?fileId=3
+
+şeklinde "[multipart/form-data](https://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.2)" mimetype tipinde request çekilir ve dosya download edilir.
+
+**[onUploaded:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiFileUpload.ts#L12)**  [Event] Dosya upload edilirken çalişan event.Dosyanın server tarafına gönderilmesi,bu event icinde yapılır.
+
+Örnek:
+
+    //html
+    ...on-uploaded="vm.fileUploaded(file)"...
+    //controller
+    fileUploaded(file: IFileInfo): ng.IPromise<IFileUploadResponseData> {
+        return this.tarifeApi.fileUpload(file);
+    }
+
+    
+####Parametreler
+file:[ [IFileInfo](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L79) ] Upload edilen dosya
+
+*Retun Type: Promise ve datası [IFileUploadResponseData](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L34) tipinde olmalı*
+
+
+    onUploaded: (file: { file: IFileInfo }) => ng.IPromise<IFileUploadResponseData>;
+
+
+> Ayrıntılı bilgi için Dosya upload işlemleri kısmına göz atabilirsiniz
 
 ***
