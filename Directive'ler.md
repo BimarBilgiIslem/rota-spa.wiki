@@ -799,3 +799,48 @@ file:[ [IFileInfo](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e93090
 > Ayrıntılı bilgi için Dosya upload işlemleri kısmına göz atabilirsiniz
 
 ***
+
+#rtDateRange
+
+Tarih aralık seçim directive'idir.Başlangic ve bitiş tarihlerini önceden belirlenmiş seçimlere göre hızlıca set eder.Özel seçimi yapılırsa başlangic ve bitiş için custom tarih girişi yapılabilir.
+
+     <rt-date-range date-start="vm.filter.startTime" date-end="vm.filter.endTime" date-format="time" fixed-range="1"></rt-date-range>
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/daterange.PNG)
+
+vm.filter.startTime = Şu andan 1 gün önce
+vm.filter.endTime = Şu an 
+
+olarak set edilir.
+
+> Yukardaki örnekteki,"Bügün" seçiminde başlangic tarihi şu andan 1 gün once,bitiş tarihi ise şu an olucaktir.Son bir hafta seçiminde,baslangic tarihi şu andan 7 gün öncesi,bitiş tarihi ise şu an olucaktir.Aynı şekilde diğerleride gün bazında çalışmaktadir. (1,7,30,180,365)
+
+
+###Attributes
+
+**[dateStart :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDateRange.ts#L30)** [Attr] Başlangic tarihi
+
+     dateStart: Date;
+
+**[dateEnd :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDateRange.ts#L34)** [Attr] Bitiş tarihi
+
+     dateEnd: Date;
+
+**[fixedrange:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDateRange.ts#L21)** [Attr] Gün bazında tarih aralığı.
+
+Eger 1 set edersek,"Bugun",7 set edersek "Son 1 hafta",30 set edersek "Son 1 ay" seçili olucaktir.[Detay](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDateRange.ts#L107)
+
+    fixedRange: number;
+
+**[set:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDateRange.ts#L15)**[Attr] Eger sadece custom tarih girişleri ekrana gelsin isteniyorsa,bu attr kullanılır.Value olarak interval gün bilgisi verilir.
+
+     <rt-date-range date-start="vm.filter.startTime" date-end="vm.filter.endTime" date-format="time" set="1"></rt-date-range>
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/datecustom.PNG)
+
+Yukarıdaki örnekte set="1" sadece custom tarih input'larını gösterir ve tarih araliği 1 gün'dür.
+
+**[dateFormat:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtDatePicker.ts#L10)** [Attr] Bu attr için [rtDatePicker](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtdatepicker)'a bakabilirsiniz
+
+
+***
