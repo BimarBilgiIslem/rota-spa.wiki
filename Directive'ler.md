@@ -712,3 +712,32 @@ HTML RichEditor directive'idir,[ckEditor](http://ckeditor.com/) component'ini ku
 
 
 ***
+#RtFileUpload
+
+FileUpload directive'idir.Tekli dosya upload işlemi için kullanılır.Çoklu file upload için rtMultiFileUpload kullanılmalı.
+
+    <rt-file-upload ng-model="vm.model.attachment"></rt-file-upload>
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/fileupload.PNG)
+
+
+###Attributes
+
+**[accept :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtFileUpload.ts#L4)** [Attr] HTML [input accept](http://www.w3schools.com/TAGs/att_input_accept.asp) parametresidir
+
+    <input accept="file_extension|audio/*|video/*|image/*|media_type">
+degerlerini alabilir.
+
+    accept?: string;
+
+**[minSize :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtFileUpload.ts#L5)** [Attr] Min file size 
+
+    minSize?: number;
+
+**[maxSize :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtFileUpload.ts#L6)** [Attr] Max file size limit.Ayrıca server icin Web.config'de de httpruntime/maxRequestLength limitini de değiştirmek gerekir.
+    
+    maxSize?: number;
+
+> NOT : Eger modal içerisinden çagirilacaksa Dialogs servisinde **showFileUpload** methodu kullanılabilir
+
+***
