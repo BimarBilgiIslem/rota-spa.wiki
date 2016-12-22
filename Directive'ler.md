@@ -545,7 +545,7 @@ buttonlarını içerir
 
 Buttonlar modelin dirty durumuna,formun valid olma durumuna ve yeni/düzeltme moduna göre disable veya enable olur.
 
-BaseCurudController'da tetikledigi eventler aşagidaki gibidir.İhtiyac olursa bu eventler override edilebilir
+BaseCrudController'da tetikledigi eventler aşagidaki gibidir.İhtiyac olursa bu eventler override edilebilir
 
  - *Yeni Kayıt* : initNewModel()
  - *Kaydı Kopyala* : initNewModel(true)
@@ -556,3 +556,27 @@ BaseCurudController'da tetikledigi eventler aşagidaki gibidir.İhtiyac olursa b
 
 > Buttonların görünürlükleri ile ilgili BaseCrudController sayfasına bakmalısınız.
 Edukkan urun crud sayfasındaki [örneğe](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L2) bakabilirsiniz
+
+
+***
+#rtListButtons
+
+BaseListController sayfalarından miras alan listeleme sayfaları için button grubudur.
+
+ - Ara
+ - Dışarıya Aktar
+ - Temizle
+ - Yeni kayıt
+
+buttonlarını içerir.
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/listbuttons.PNG)
+
+"Ara button'u" form'un valid olma durumuna göre enable/disable olucaktır.
+
+BaseListController'da tetikledigi eventler aşagidaki gibidir.İhtiyac olursa bu eventler override edilebilir
+
+ - *Ara* : initSearchModel()
+ - *Dışarıya Aktar* : exportGrid(/*Seçilen moda göre parametre değişcektir*/)
+ - *Temizle* : clearAll()
+ - *Yeni kayıt* : goToDetailState()
