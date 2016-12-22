@@ -844,3 +844,31 @@ Yukarıdaki örnekte set="1" sadece custom tarih input'larını gösterir ve tar
 
 
 ***
+#rtCallout
+
+Bu directive validation mesajini tooltip olarak ekrana basmak için kullanılır.Kullanımı basit,herhangi bir parametre almiyor
+
+Örnek
+
+    <input type="text" ng-model="vm.model.kodu" rt-callout required/>
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/callout1.png)
+
+**kodu** alanı required olduğu için input uzerinde “*Bu alan zorunludur*” uyarisı çikiyor.
+      
+
+>   rtCallout , angular [builtin input type’lari](https://docs.angularjs.org/api/ng/directive/input) için
+> otomatik olarak mesaj verir.*Number, url, email, required,min,max,pattern*
+
+Örnek
+
+    <input type="text" ng-model="vm.model.state" ng-minLength="5" rt-callout class="form-control" />
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/callout2.png)
+
+    <input type="number" ng-model="vm.model.order" rt-callout class="form-control" />
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/callout3.png)
+
+
+***
