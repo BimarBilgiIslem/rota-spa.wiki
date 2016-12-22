@@ -663,3 +663,40 @@ Panel header kısmını özelleştirmek istiyorsanız rt-panel içerisine rt-hea
 
 
 ***
+#rtTree
+
+[ivh-treeview](https://github.com/iVantage/angular-ivh-treeview) directive'nin wrapper Tree directive'idir. Kullanımı aşagidaki gibidir.
+
+    <rt-tree items="vm.treemodel"  
+                     display-prop="label" 
+                     children-prop="children"  
+                     selection-prop="isSelected"></rt-tree>
+
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/tree.png)
+
+###Attributes
+
+**[items :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtTree.ts#L7)** [Attr] Tree directive'nin hiyerarşik datası'dır.Array olarak tanımlanmalıdır.
+
+    items: Array<any>
+
+**[displayProp:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtTree.ts#L3)** [Attr] Ekrana basılacak olan property'sinin adıdır.
+
+    displayProp?: string;
+
+**[valueProp :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtTree.ts#L4)** [Attr] Value olarak hangi property'nin kullanılcagini ifade eder.
+
+    valueProp?: string;
+
+**[selectionProp :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtTree.ts#L5)** [Attr] CheckBox'tan yapılan seçimin hangi property'ye karşılık geldigini gösteren alan.
+
+    selectionProp?: string;
+
+
+**[childrenProp :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtTree.ts#L6)** [Attr] Child item'lari set ettiğimiz property'nin adi.
+
+    childrenProp?: string;
+
+
+***
