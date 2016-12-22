@@ -381,3 +381,59 @@ Görevi ;
 **[name:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtForm.ts#L2)** [Attr] Angular validasyonları için gerekli olan form name attribute'ü dür.Child formlar için [ng-form directive'](https://docs.angularjs.org/api/ng/directive/ngForm)i olarak render olur.
 
 > Varsayilan form name [rtForm](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/config/constants.ts#L106) dur.Child form lar icin name belirtmek validasyon için zorunludur.
+
+***
+
+#rtGrid
+
+*Listeleme sayfalarında* kullanılan grid ([ui-grid](http://ui-grid.info/) wrapper) directive'idir.Temel kullanımı parametresiz,aşagidaki gibidir.
+
+**Listeleme sayfası haricindeki kullanımlarda veya listeleme sayfasındaki parametresiz default grid'in haricindeki grid kullanımlarında,options belirtilmesi gerekmektedir.**
+
+    <rt-grid></rt-grid>
+
+Edukkan uygulamasındaki urunler [grid örneğine](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urunler.html#L35) bakabilirsiniz
+
+> Listeleme sayfalarındaki detaylı kullanım için BaseListController sınıfına bakabilirsiniz.
+
+###Attributes
+
+**[gridOptions:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtGrid.ts#L7)** [Attr] Grid'e ait ayarların oldugu objedir.[IGridOptions](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/base/interfaces.ts#L494) tipine olmalıdır.BaseListController'daki default [options](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/base/baselistcontroller.ts#L250) incelenebilir.
+
+> Grid verisi için **data** ve kolon bilgileri için **columnDefs** property'leri nin tanımlanmasi gerekmektedir.Diğer property'ler opsiyoneldir.
+
+    gridOptions?: string;
+
+####Örnek
+
+Html
+
+    <rt-grid grid-options="vm.urunlerGridOptions"></rt-grid>
+
+Controller
+
+    urunlerGridOptions : IGridOptions;
+    this.urunlerGridOptions = { data : [{userName:"John"}] , columnDefs:[{field:'userName'}]};
+
+
+**[gridFeatureList:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtGrid.ts#L12)** [Attr] Grid'in hangi temel davranışlarda bulunacağı bilgisini taşıyan attribute'dür.
+
+*ui-grid-selection ui-grid-pinning ui-grid-pagination ui-grid-exporter ui-grid-resize-columns* gibi [değerler](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/config/constants.ts#L66) alabilir.Grid [standart](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/config/constants.ts#L68) olarak *ui-grid-pagination ui-grid-exporter* Bu extensionlar ile ayrıntılı bilgi [ui-grid](http://ui-grid.info/) sayfasına bakabilirsiniz
+
+Örnegin grid'in her satırına seçim checkbox'i eklemek istiyorsak 
+
+    <rt-grid grid-feature-list="ui-grid-pagination ui-grid-exporter ui-grid-selection"></rt-grid>
+
+şeklinde olmalıdır.
+
+Eger grid'de tüm özelliklerini aktif etmek istiyorsak,kısaca aşagidaki gibi yazabiliriz.
+
+    <rt-grid grid-feature-list="full"></rt-grid>
+
+
+**[height:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtGrid.ts#L16)** [Attr] Gridin yüksekligidir.Pixel olarak tanımlanmalıdır.
+
+    height: number;
+
+
+***
