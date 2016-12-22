@@ -464,3 +464,63 @@ Edukkan uygulamasındaki [ürün sayfasına](https://github.com/BimarBilgiIslem/
 
 ***
 
+#rtButton
+
+Rota,HTML [Button](http://www.w3schools.com/tags/tag_button.asp) directive'idir.
+
+    <rt-button text="Image upload" icon="adjust" click="vm.uploadAndCrop()" ></rt-button>
+
+şeklindeki bir rtButton aşagidaki render olur.
+
+    <a class="btn btn-primary" ng-click="vm.uploadAndCrop()">
+                    <i class="fa fa-adjust"></i> Image upload
+                </a>
+
+rtButton kullanmanın avantajları nedir.
+
+ - Daha minimal kod yazıyosunuz
+ - click eventi sonucunda promise dönüyorsa,otomatik olarak ikonu infinite ajax ikonu ile ,texti "Lütfen bekleyiniz" ile replace eder.Ayrıca promise bitene kadar button disable olur.
+ - shortcut attr ile buton click eventine kısayol atayabiliriz
+
+###Attributes
+
+**[text:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtButton.ts#L9)** [Attr] Button text bilgisi
+
+     text: string;
+
+**[textI18n:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtButton.ts#L9)** [Attr] Button localizaed text bilgisi
+
+     textI18n: string;
+
+**[icon:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtButton.ts#L12)** [Attr] Button font-awesome icon bilgisi.sadece "fa-" dan sonra gelen key bilgisi yazılmalı.
+
+    icon: string;
+
+
+**[color:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtButton.ts#L81)** [Attr] Button bootstrap stili.Kullanılabilen [stiller](http://www.w3schools.com/bootstrap/bootstrap_buttons.asp) 
+
+**[click:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtButton.ts#L14)** [Event] Button click eventi.
+
+    click(e: ng.IAngularEvent): ng.IPromise<any> | any;
+
+####Parametreler
+
+e:Angular event parameter
+
+*Return Type : Promise veya void*
+
+
+**[size :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtButton.ts#L83)** [Attr] Button size'i.
+lg,md,sm,xs değerlerini alabilir.
+
+
+**[iconToRight:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtButton.ts#L3)** [Attr] Text bilgisini solda icon'u sağda olucak şekilde render eder.
+
+    iconToRight: boolean;
+
+**[shortcut :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtButton.ts#L4)**  [Attr] Button click eventine keyboard kısayolu bağlamak için kullanılır.Kısayollar için  bilgi almak için [buraya](http://chieffancypants.github.io/angular-hotkeys/) bakabilirsiniz
+
+    shortcut: string;
+
+
+***
