@@ -437,3 +437,30 @@ Eger grid'de tüm özelliklerini aktif etmek istiyorsak,kısaca aşagidaki gibi 
 
 
 ***
+
+#rtFocus
+
+Hangi elementin aktif olucağını set eden directive'dir.Hangi kontrol aktif olucaksa,o kontrol üzerine eklenmelidir.
+
+    <input type="text" ng-model="vm.filter.urunAdi" rt-focus />
+
+Yukardaki örnekte input elementinin olduğu html açılırken ,input elementi aktif kontrol olucaktır.
+
+> **Önemli Not** : Bir HTML sayfasında sadece bir tane rtFocus directive'i tanımlanmalı
+
+###Attributes
+
+**[rtFocus :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtFocus.ts#L3)** [Attr] Eger form içinde aktif kontrol'ü dinamik değiştirmek istiyorsak,bu attr 'ü kullanmalıyız.Verdiğimiz değer izlenip ,her değişiminde tekrar focus  olucaktir.
+
+      <input type="text" ng-model="vm.model.kodu" rt-focus="vm.isNew"/>
+
+Yukardaki örnekte "vm.isNew" attr her değiştiğinde input tekrar focus olucaktir
+
+Edukkan uygulamasındaki [ürün sayfasına](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L42) örnek için bakabilirsiniz
+
+
+> Aktif kontrolun stilini [$active-control-bg](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/Content/scss/rota/libraries/_variables.scss#L37) değişkenini set ederek değiştirebilirsiniz
+
+
+***
+
