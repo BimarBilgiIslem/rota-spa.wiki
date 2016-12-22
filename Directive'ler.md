@@ -580,3 +580,33 @@ BaseListController'da tetikledigi eventler aşagidaki gibidir.İhtiyac olursa bu
  - *Dışarıya Aktar* : exportGrid(/*Seçilen moda göre parametre değişcektir*/)
  - *Temizle* : clearAll()
  - *Yeni kayıt* : goToDetailState()
+
+
+***
+#rtReportButtons
+
+Reporting için kullanılan işlemlere ait button grubudur.
+
+
+      <rt-report-buttons report-name="MaliyetRaporu" filters="vm.filter"></rt-report-buttons>
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/repotingbutton.PNG)
+
+Raporu farkli tiplerde download eder veya pdf/rdf tipinde modal pencerede gösterir
+
+
+###Attributes
+
+**[reportName:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtReportButtons.ts#L3)** [Attr] Raporun SSRS rdf adi.
+
+    reportName: string;
+
+
+**[filters :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtReportButtons.ts#L4)** [Attr] Raporun alacağı filtre objesidir.Rapor filtre sınıfı [IBaseReportFilter](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/base/interfaces.ts#L128)'den miras almalıdır.
+    
+    filters: IBaseReportFilter;
+
+
+> Reporting işlemleri için Reporting servisinde bakmalısınız.
+
+***
