@@ -625,7 +625,7 @@ Custom [Bootstrap Panel](http://www.w3schools.com/bootstrap/bootstrap_panels.asp
 
      title: string;
 
-> Eger rtHeader directive'i ile kullanılıyorsa,title h4 tagına **"panel-title"** class'ı verilmeli.
+> Eger [rtHeader](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#custom-header) directive'i ile kullanılıyorsa,title h4 tagına **"panel-title"** class'ı verilmeli.
 
 
 **[titleI18n :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtPanel.ts#L6)** [Attr] Panel heading lozalized title bilgisi
@@ -640,9 +640,9 @@ Custom [Bootstrap Panel](http://www.w3schools.com/bootstrap/bootstrap_panels.asp
 
 **[color:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtPanel.ts#L41)** [Attr] Bootstrap panel color bilgisi.primary,info,success,warning,danger degerleri alabilir.Varsayılan default'tur.
 
-###Custom Header
+###rtHeader (Custom Header)
 
-Header kısmını özelleştirmek istiyorsanız rt-panel içerisine rt-header directive'ini kullanmalısınız.
+Panel header kısmını özelleştirmek istiyorsanız rt-panel içerisine rt-header directive'ini kullanmalısınız.
 
 Örnek
 
@@ -660,3 +660,6 @@ Header kısmını özelleştirmek istiyorsanız rt-panel içerisine rt-header di
                     </rt-header>
                     ...
     </rt-panel>
+
+
+***
