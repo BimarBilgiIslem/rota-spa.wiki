@@ -524,3 +524,35 @@ lg,md,sm,xs değerlerini alabilir.
 
 
 ***
+#rtCrudButtons
+
+CRUD sayfalarda kullanılan button grubu directive'idir.
+
+ - Yeni Kayıt
+ - Kaydı Kopyala
+ - Kaydet
+ - Kaydet & Devam et
+ - Geri Al
+ - Sil
+
+buttonlarını içerir 
+
+    <rt-crud-buttons></rt-crud-buttons>
+
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/crudbuttons.PNG)
+
+
+Buttonlar modelin dirty durumuna,formun valid olma durumuna ve yeni/düzeltme moduna göre disable veya enable olur.
+
+BaseCurudController'da tetikledigi eventler aşagidaki gibidir.İhtiyac olursa bu eventler override edilebilir
+
+ - *Yeni Kayıt* : initNewModel()
+ - *Kaydı Kopyala* : initNewModel(true)
+ - *Kaydet* : initSaveModel()
+ - *Kaydet & Devam et* : initSaveAndContinue()
+ - *Geri Al* : revertBack()
+ - *Sil* : initDeleteModel()
+
+> Buttonların görünürlükleri ile ilgili BaseCrudController sayfasına bakmalısınız.
+Edukkan urun crud sayfasındaki [örneğe](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L2) bakabilirsiniz
