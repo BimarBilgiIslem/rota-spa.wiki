@@ -183,3 +183,149 @@ includes?: [boolean] True olması durumunda,State hiyerarşik aktif state dizini
 
 
 ***
+
+#Security
+
+Uygulama güvenliği ile ilgili işlemlerin olduğu servis'tir."Security" service adını vererek inject edilebilir.
+
+> Authentication için [OpenID Connect(OIDC)](http://openid.net/) protokolü  kullanılmaktadır..Net implementasyonu için [Identity Server 3](https://github.com/IdentityServer/IdentityServer3) kullanılmaktadır.Flow *Implicit flow*'dur.Ayrıntılı bilgi için IdentityServer [dokümantasyonuna](https://identityserver.github.io/Documentation/docsv2/) bakabilirsiniz
+
+Rota'yı *secure* yapmak için [Global Environments](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/config/config.interface.ts#L5)' tan [allowAnoynmousAccess](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/config/config.interface.ts#L29) ayarını false yapmak gerekiyor.*Varsayilan true*.Tabi kullanılan restful service'lerde aynı şekilde secure olarak işaretlenmesi gerekiyor.
+
+Temel olarak OIDC 'in 3 tane ayarı vardir ve bu ayarların 2 si [Global Environment'ta](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/config/config.interface.ts#L5) diğeri [SecurityConfig'de](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.config.ts) set edilmektedir
+
+ 1. Authority
+ 2. ClientId
+ 3. *Scope*
+
+Uygulama login olduktan sonra,OIDC token endpoint'ten dönen `id_token` bilgisi ve `access_token` bilgisi localStorage'a eklenir.`id_token` bilgisine göre kullanıcı claim bilgileri extract edilir ve servis üzerindeki [currentUser](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L98) property'sine set edilir. currentUser ayrıca value provider olarak ta register edilerek,tüm uygulama genelinde **CurrentUser** adıyla inject edilip kullanıcı claim bilgilerine ulaşılabilir.
+
+`access_token` bilgiside her restful service requestinin header/Authorization kısmına eklenir.
+
+
+###Properties & Methods
+
+**[currentUser:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L98)** [Object] Kullanıcı claim bilgilerinden oluşan user profil bilgileri.*CurrentUser* value provider kullanılarak da User bilgilerine ulaşılabilir.
+
+    currentUser: IUser;
+
+**[currentCompany :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L102)** [Object] Kullanıcı aktif şirket bilgileri.*CurrentCompany* value provider kullanılarakda aktif şirket bilgilerine ulaşılabilir.
+
+    currentCompany: ICompany;
+
+**[isAuthenticated:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L114)** [Boolean] Kullanıcı authenticated ise true döndürür
+
+    isAuthenticated: boolean;
+
+
+**[logOff:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L131)** [Method] Signout işlemi için bu method çağirilmalidir.
+
+    logOff(): ng.IPromise<any>;
+
+
+##Security Config
+
+Authentication ile ilgili ayarların tutulduğu provider servisi'dir.
+
+####Properties 
+
+[**scope :**](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/config/constants.ts#L177) [string] Hangi resource & client için izin istenecegi bilgisidir.Varsayılan "openid rotauser rotaapi" şeklindedir.
+
+> **rotauser scope** : Client user profile bilgileri  [IUser](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L145) üzerindeki temel claim bilgilerini barındırır.
+> **rotaapi scope** : Server üzerindeki user claim bilgileridir.
+
+    scope: string;
+
+**[clientId :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L41)** [string] OIDC provider üzerinde kayıtlı client id bilgisi.GlobalEnvironment'tan set edilir
+
+     clientId: string;
+
+**[authority :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L45)** [string] OIDC token provider root url'sidir.GlobalEnvironment'tan set edilir.
+
+    authority: string;
+
+
+**[allowAnonymousAccess :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L49)** [boolean] Authentication'i aktif eder.Varsayilan false'.dir.GlobalEnvironment'tan set edilir.
+
+    allowAnonymousAccess: boolean;
+
+
+**[authorizedCompanies :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L53)** [Array] Kullanıcı'nin yetkili olduğu şirket bilgileridir.
+
+      authorizedCompanies?: ICompany[];
+
+
+**[defaultCompanyId :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L57)** [number] Aktif şirket id bilgisi.Bu bilgi startup.ts 'te config phase'de kullanıcı varsayilan aktif şirket bilgisini set etmek için kullanılır.
+   
+
+    defaultCompanyId?: number;
+
+
+**[userProfile :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L61)** [object] Custom User profil bilgileri.Bu bilgiler ve IUser claim bilgileri extend olucaktir.Aşagidaki örneği inceleyiniz.
+
+    userProfile?: any; 
+
+**[avatarUploadUri :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L65)** [string] Kullanıcı action menu'lerindeki "Avatar Resmi Değiştir" menusündeki server image upload uri bilgisidir.Eger null/undefined ise ilgili menu item invisible olur.
+
+    avatarUploadUri?: string;
+
+**[avatarUri :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L69)** [string] Kullanıcı avatar resmi data uri bilgisi.
+
+
+     avatarUri?: string;
+
+**[antiForgeryTokenEnabled:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L73)** Eger true yapılırsa,her menü değişiminde, antiForgeryTokenUrl property'sinde belirtilen url ye request çekerek header bilgisini gunceller.*Varsayilan false*
+
+      antiForgeryTokenEnabled?: boolean;
+
+
+##Security Helper Servisleri
+
+**[CurrentUser :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.service.ts#L595)**[ \[IUser\]](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L145) Aktif kullanıcı bilgilerini içeren value servis. 
+
+**[CurrentCompany :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.service.ts#L595)**[ \[ICompany\]](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L162) Aktif şirket bilgilerini içeren value servis. 
+
+###Kullanıcı ve Şirket bilgilerinin extend edilmesi
+
+*CurrentUser* ve *CurrentCompany* bilgilerini proje ihtiyacina göre extend edebilirsiniz.Bunun için startup.ts dosyasında ilgili restful request'lerinden profile/company bilgilerini çektikten sonra,SecurityConfig üzerinde kullanıcı için userProfile şirketler için authorizedCompanies değerlerini set etmeliyiz.
+
+Örnek :
+
+startup.ts dosyasına aşagidaki kodu ekleyip,profil/company bilgilerini server'dan yüklüyoruz
+
+    import * as userprofile from 'optional!json!/api/kullaniciapi/getprofile!bust';
+
+userProfile bilgisine göre yeni oluşacak user & company interface bilgilerini tanımlıyoruz.
+
+    interface IServerUserProfile {
+        companies?: IAcmeCompany[],
+	    avatarDataUri?: string;
+	    defaultCompanyId?: number;
+	    ...
+    }
+    
+    interface IAcmeUser extends IUser, IServerUserProfile {      
+    }
+    
+    interface IAcmeCompany extends ICompany {
+        //yeni alanlar...
+    }
+
+Tanımladığımız bu bilgilerle atamalarımızı aşagidaki gibi yapıyoruz.
+
+    const companies = (userprofile as IServerUserProfile).companies;
+    securityConfig.config.authorizedCompanies = companies;
+    securityConfig.config.userProfile = userprofile;
+    //Avatar settings
+    securityConfig.config.avatarUploadUri = '/api/kullaniciapi/changeavatar';
+    securityConfig.config.avatarUri = (userprofile as IServerUserProfile).avatarDataUri;
+
+
+Bu şekilde CurrentUser servisini artık `IAcmeUser` ,CurrentCompany servisini `IAcmeCompany`   olarak kullanabilirsiniz.
+
+
+##Kullanıcı Action Menüsü
+
+CurrentUser ,authorizedCompaines ve CurrentCompany bilgileri aşagidaki image'daki gibi ekranda gösterilir.
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/companies.PNG)
