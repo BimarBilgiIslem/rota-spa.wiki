@@ -46,7 +46,7 @@ methodları her logger servisi için gecerlidir.Tüm methodlar parametre olarak 
 
 Örnek:
 
-    this.logger.toastr.success({message:''Are you the six fingered man?});
+    this.logger.toastr.success({message:'Are you the six fingered man?'});
 
 
 ![enter image description here](https://dl.dropboxusercontent.com/u/31471810/toastr.PNG)
