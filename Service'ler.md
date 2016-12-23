@@ -261,7 +261,7 @@ Authentication ile ilgili ayarların tutulduğu provider servisi'dir.
     defaultCompanyId?: number;
 
 
-**[userProfile :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L61)** [object] Custom User profil bilgileri.Bu bilgiler ve IUser claim bilgileri extend olucaktir.Aşagidaki örneği inceleyiniz.
+**[userProfile :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/security.interface.ts#L61)** [object] Custom User profil bilgileri.Bu bilgiler ve IUser claim bilgileri extend olucaktir.Aşagidaki [örneği](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#kullan%C4%B1c%C4%B1-ve-%C5%9Eirket-bilgilerinin-extend-edilmesi) inceleyiniz.
 
     userProfile?: any; 
 
@@ -287,7 +287,7 @@ Authentication ile ilgili ayarların tutulduğu provider servisi'dir.
 
 ###Kullanıcı ve Şirket bilgilerinin extend edilmesi
 
-*CurrentUser* ve *CurrentCompany* bilgilerini proje ihtiyacina göre extend edebilirsiniz.Bunun için startup.ts dosyasında ilgili restful request'lerinden profile/company bilgilerini çektikten sonra,SecurityConfig üzerinde kullanıcı için userProfile şirketler için authorizedCompanies değerlerini set etmeliyiz.
+*CurrentUser* ve *CurrentCompany* bilgilerini proje ihtiyacina göre extend edebilirsiniz.Bunun için startup.ts dosyasında ilgili restful request'lerinden profile/company bilgilerini çektikten sonra,SecurityConfig üzerinde kullanıcı için userProfile,şirketler için authorizedCompanies değerlerini set etmeliyiz.
 
 Örnek :
 
@@ -329,3 +329,9 @@ Bu şekilde CurrentUser servisini artık `IAcmeUser` ,CurrentCompany servisini `
 CurrentUser ,authorizedCompaines ve CurrentCompany bilgileri aşagidaki image'daki gibi ekranda gösterilir.
 
 ![enter image description here](https://dl.dropboxusercontent.com/u/31471810/companies.PNG)
+
+> Tüm authectication süreci için Edukkan demo uygulamasındaki [startup.ts](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/startup.ts) dosyasını inceleyebilirisiniz
+
+
+***
+
