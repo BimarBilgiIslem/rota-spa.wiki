@@ -928,11 +928,19 @@ Validasyon *[triggerOn](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e
 
 #rtTabs
 
-[ui-router](https://ui-router.github.io/) ve [Angular-Bootstrap tab directive'i](http://angular-ui.github.io/bootstrap/#/tabs) ile birlikte çalışan modüler tab directive'idir.
+[ui-router](https://ui-router.github.io/) ve [Angular-Bootstrap tab directive'i](http://angular-ui.github.io/bootstrap/#/tabs) ile birlikte çalışan modüler tab directive'idir.Tab sayfaları 2 farkli şekilde tanımlanabilir.
 
-> Static tab ihtiyaciniz için [uib-tabset](%28http://angular-ui.github.io/bootstrap/#/tabs) directive'ni kullanmalısınız.
+- Normal
+- Sticky
 
-     <rt-tabs tabs="vm.musteriTabs"></rt-tabs>
+Normal : Tab her değiştiğinde ilgili tab'a ait state controller yeniden initialize olur.
+Sticky : Tab sadece bir kere yaratılır,Tab'a her girildiğinde mevcut controller instance bilgisi aktif olur.
+
+> Sticky state'ler ile ilgili detayli bilgiyi  [ui-router-extras](https://christopherthielen.github.io/ui-router-extras/) sayfasından alabilirsiniz. 
+
+     
+
+<rt-tabs tabs="vm.musteriTabs"></rt-tabs>
 
 ![enter image description here](https://dl.dropboxusercontent.com/u/31471810/tabs.PNG)
 
@@ -953,7 +961,11 @@ Validasyon *[triggerOn](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e
 **[onSelected :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/directives/rtTabs.ts#L106)** [Event] Tab secildiginde çalişan event.
 
 
+
+> Static tab ihtiyaciniz için  [uib-tabset](%28http://angular-ui.github.io/bootstrap/#/tabs) directive'ni kullanmalısınız.
+
 ***
+
 #rtInclude
 
 Bu directive [angular ngInclude](https://docs.angularjs.org/api/ng/directive/ngInclude) directive'inin wrapper'idir.Tanımladığınız şarta göre dinamik olarak hangi HTML template'inin yüklenecegine karar verir.
