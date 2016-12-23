@@ -951,3 +951,22 @@ Validasyon *[triggerOn](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e
 **[vertical :](http://angular-ui.github.io/bootstrap/#/tabs)** [Attr] Tab'in dikey / yatay durumu
 
 **[onSelected :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/directives/rtTabs.ts#L106)** [Event] Tab secildiginde çalişan event.
+
+
+***
+#rtInclude
+
+Bu directive [angular ngInclude](https://docs.angularjs.org/api/ng/directive/ngInclude) directive'inin wrapper'idir.Tanımladığınız şarta göre dinamik olarak hangi HTML template'inin yüklenecegine karar verir.
+
+Örnek:
+
+    <rt-include ng-if="vm.isDepo" name="depotarife.html"></rt-include>
+    <rt-include ng-if="!vm.isDepo" name="lojistiktarife.html"></rt-include>
+
+Yukarıdaki örnekte controller üzerindeki "*vm.isDepo*" flag'inın truty / falsy olmasına göre "*name*" attribute'unde tanımlanan HTML template'ini yükleyecektir.
+
+**İlgili dosyayi şu anda sadece aktif menu dizininde ariyacaktir.**
+
+###Attributes
+
+[name :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/directives/rtInclude.ts#L4) [Attr] Yüklenecek olan HTML template'in adi.Sadece File name ve extension'dan oluşmali.
