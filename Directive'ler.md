@@ -934,7 +934,7 @@ Validasyon *[triggerOn](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e
 - Sticky
 
 Normal : Tab her değiştiğinde ilgili tab'a ait state controller yeniden initialize olur.
-Sticky : Tab sadece bir kere yaratılır,Tab'a her girildiğinde mevcut controller instance bilgisi aktif olur.
+Sticky : Tab sadece bir kere yaratılır,Tab'a her girildiğinde mevcut controller instance bilgisi aktif olur.Sayfayi *sticky* yapabilirmek için ilgili menu bilgisinin "isStickyTab" property'sini true vermek gerekiyor
 
 > Sticky state'ler ile ilgili detayli bilgiyi  [ui-router-extras](https://christopherthielen.github.io/ui-router-extras/) sayfasından alabilirsiniz. 
 
@@ -963,7 +963,6 @@ Sticky : Tab sadece bir kere yaratılır,Tab'a her girildiğinde mevcut controll
 
 
 > Static tab ihtiyaciniz için  [uib-tabset](%28http://angular-ui.github.io/bootstrap/#/tabs) directive'ni kullanmalısınız.
-
 ***
 
 #rtInclude
