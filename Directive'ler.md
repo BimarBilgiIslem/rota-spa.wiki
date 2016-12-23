@@ -925,3 +925,29 @@ Validasyon *[triggerOn](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e
 
 
 ***
+
+#rtTabs
+
+[ui-router](https://ui-router.github.io/) ve [Angular-Bootstrap tab directive'i](http://angular-ui.github.io/bootstrap/#/tabs) ile birlikte çalışan modüler tab directive'idir.
+
+> Static tab ihtiyaciniz için [uib-tabset](%28http://angular-ui.github.io/bootstrap/#/tabs) directive'ni kullanmalısınız.
+
+     <rt-tabs tabs="vm.musteriTabs"></rt-tabs>
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/tabs.PNG)
+
+###Attributes
+
+**[tabs :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/directives/rtTabs.ts#L103)** [Attr] Tab bilgilerini içeren Array<[ITab](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/directives/rtTabs.interface.ts#L5)> tipinde data'dır.
+
+
+> Not : Aşagidaki attributes ler ile ilgili detaylı bilgiyi [Angular-Bootstrap tab directive'i](http://angular-ui.github.io/bootstrap/#/tabs) sayfasından alabilirsiniz.
+
+
+**[type](http://angular-ui.github.io/bootstrap/#/tabs):** [Attr] Bootstrap navigation tipi, 'tabs' veya 'pills' olabilir.Varsayilan tabs'dir.
+
+**[justified :](http://angular-ui.github.io/bootstrap/#/tabs)** [Attr] Tab'ların bulunduğu container'i tamamen kaplayıp,kaplamayacagina karar veren attr.
+
+**[vertical :](http://angular-ui.github.io/bootstrap/#/tabs)** [Attr] Tab'in dikey / yatay durumu
+
+**[onSelected :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/directives/rtTabs.ts#L106)** [Event] Tab secildiginde çalişan event.
