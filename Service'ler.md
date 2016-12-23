@@ -8,7 +8,7 @@ Bu servis,kullanıcıyı herhangi bir işlem hakkında bilgilendirmek için kull
  2. [Notification](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/logger.interface.ts#L82)
  3. [Console](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/logger.interface.ts#L101)
 
-Tüm logger servisleri [ILogger](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/logger.interface.ts#L67) interface'ini implemente eder.
+Tüm logger servisleri [IBaseLogger](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/logger.interface.ts#L67) interface'ini implemente eder.
 
  - log
  - info
@@ -63,3 +63,6 @@ Sayfa'nın üst kısmına aşagidaki gibi mesaj alanı açarak,kullanıcıyı bi
 ###Console
 
 [Angular log](https://docs.angularjs.org/api/ng/service/$log) servisini kullanır.Verilen mesajlar developer tools/console'da çıkar.Sadece *development* sürecinde mesajlar verilir.
+
+
+***
