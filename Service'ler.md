@@ -796,3 +796,81 @@ Artık Hub objemizi create edebiliriz.
 
 
 ***
+#Common
+
+Bu servis sık kullanılan utility fonksiyonlarını içeren helper servisidir.`this.common` olarak Controller/Api lerden erişilebilir.Sık kullanılan methodlar aşagidaki gibidir.
+
+##Methods
+
+**[isNullOrEmpty :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L257)** Verilen value string bilgisinin null/undefined veya boş string olma durumunu kontrol eder
+
+    isNullOrEmpty(value: string): boolean;
+
+**[isAssigned :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L262)** Verilen objenin truty/falsy durumunu kontrol eder.
+
+    isAssigned(value: any): boolean;
+
+**[isNotEmptyObject:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L163)** Verilen value değerinin boş veya falsy object ({}) olma durumunu kontrol eder.
+
+    isNotEmptyObject(value: any): boolean;
+
+**[promise :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L180)** Resolved Promise döndürür.Istenirse generic tip belirtilebilir.
+
+    promise<T>(p?: T): ng.IPromise<T>;
+
+Örnek:
+
+    this.common.promise<IUser>({userName:"sercan.gurbuz"});
+
+**[rejectedPromise :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L185)** Rejected Promise döndürür..Istenirse generic tip belirtilebilir.
+
+    rejectedPromise<T>(reason?: T): ng.IPromise<T>;
+Örnek :
+
+    this.common.rejectedPromise<IValidationResult>({message:"Hatalı giriş.!"});
+
+ **[newCrudModel :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L235)**Yeni crud model bilgisi yaratır.
+ 
+     newCrudModel<TModel extends IBaseCrudModel>(...props: any[]): TModel;
+
+Örnek:
+
+	const userModel = this.common.newCrudModel<IUser>({name:"sercan"});
+	//userModel bilgisi
+	{
+		id:0,
+		name:"sercan",
+		modelState : 1//ModelState.Detached
+	}
+
+**[extend:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L246)** Verilen source objesini,extensions parametreleri ile extend eder.
+
+    extend<TSource>(source: TSource, ...extensions: any[]): TSource;
+
+
+###Guard Methodlar
+
+**[isString :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L267)** Verilen parametrenin String olma durumuna göre boolean döndürür
+
+    isString(value: any): value is string;
+
+**[isArray :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L272)**Verilen parametrenin Array olma durumuna göre boolean döndürür
+
+    isArray<T>(value: any): value is Array<T>;
+
+
+**[isFunction :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L277)** Verilen parametrenin Function olma durumuna göre boolean döndürür
+
+    isFunction(value: any): value is Function;
+
+
+**[isDefined :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L282)** Verilen parametrenin Undefined olma durumuna göre boolean döndürür
+   
+
+    isDefined<T>(value: any): value is T;
+
+**[getRandomNumber :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L306)** Unique bir değer döndürür
+
+    getRandomNumber(): string;
+
+***
