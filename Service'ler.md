@@ -609,3 +609,62 @@ Validasyon method sonucunda validasyon error mesaj bilgisini implemente eden int
 
 
 ***
+
+#Reporting
+
+SSRS üzerindeki RDF raporlarını göstermeye/indirmeyi sağlayan servis."Reporting" adıyla inject edilebilir.Interface tipi [IReporting](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/reporting.interface.ts#L45) olmali
+
+> Reporting hakkında daha fazla bilgi için [SSRS Reporting](https://github.com/BimarBilgiIslem/rota-spa/wiki/SSRS-Reporting) kısmına bakınız
+
+###Methods
+
+**[showReport :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/reporting.interface.ts#L51)** Parametrelerde belirtilen RDF raporunu modal ekranda açmak icin kullanılır
+
+    showReport<TReportFilter extends IBaseReportFilter>(options: IReportViewerOptions<TReportFilter>): ng.IPromise<any>;
+
+> Ayrıca [Dialogs](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#dialogs) servisindeki showReport methodunu inceleyebilirsiniz
+
+####Parametreler
+options: *[IReportViewerOptions](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/reporting.interface.ts#L6)* Rapor'u modal ekranda acmak icin gerekli olan parametreler.[IDialogOptions](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L5) interface'inden miras alir.
+
+ - reportName: *string* RDF rapor adi
+ - filter?: *TFilter* Rapor filtresi
+
+**[downloadReport:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/reporting.interface.ts#L56)** Parametrelerde belirtilen rdf raporunu download etmek icin kullanılır.
+
+
+    downloadReport<TReportFilter extends IBaseReportFilter>(options: IReportDownloadOptions<TReportFilter>): ng.IPromise<any>;
+
+####Parametreler
+options : *[IReportDownloadOptions](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/reporting.interface.ts#L19)* Rapor download yapılabilmesi için gerekli olan ayarlar.
+
+ - reportName: *string* RDF rapor adi
+ - displayReportName: *string* İndirilen dosya'nın user-friendly adi.
+ - filter?: *TFilter* Rapor filtresi
+ - reportExportType?: *ReportExportTypes* Raporun hangi formatta download edilecegi bilgisidir,`None, Excel, Pdf, Html, Word, Excelopenxml`degerlerini alabilir.Varsyailan Pdf'dir
+ - reportDispositonType?: *ReportDispositonTypes* Raporun Inline, Attachment şeklinde açalicagi bilgisi.Varsayilan Attachment'tir.
+
+
+
+Örnek
+
+Raporu EXCEL olarak download 
+
+     this.reporting.downloadReport({
+                reportName: "TeklifListesi",
+                displayReportName: this.localization.getLocal('rapor.teklifListesixls'),
+                filter: this.reportFilter,
+                reportExportType: ReportExportTypes.Excel,
+            });
+
+Raporu PDF olarak inline açma
+
+       this.reporting.downloadReport({
+            reportName: "TeklifListesi",
+            displayReportName: this.localization.getLocal('rapor.teklifListesixls'),
+            filter: this.reportFilter,
+            reportDispositonType:ReportDispositonTypes.Inline
+        });
+
+
+***
