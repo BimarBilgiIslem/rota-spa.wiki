@@ -708,3 +708,91 @@ Bu servis localization ile ilgili işlemleri yapmak için kullanılan servistir.
 
 ***
 
+#SignalR
+
+Anlık veri transferi için kullanılan Hub obje'sidir.Server tarafindaki Hub'lar ile birlikte çalışır.
+
+Öncelikle Hub sınıfını kullanacagimiz Controller/Api'te import etmemiz gerekiyor
+
+    import {Hub} from "rota/services/signalr.hub";
+    
+Controller member olarak Hub objemizi tanımlıyoruz
+
+    menuHub: IHub<IMenuHubServerMethods, IMenuHubServerMethods>;
+
+Artık Hub objemizi create edebiliriz.
+
+	this.hub = new Hub("[server hub adi]",[options]);
+
+###Properties & Methods
+
+**[constructor:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/signalr.hub.ts#L49)**  Yeni bir Hub sınıfı yaratır
+
+
+    constructor(hubName: string, private options: IHubOptions<TListeners>)
+
+####Parametreler
+
+ - hubName: *string* Server tarafta konuşagi HUB adı.Zorunlu
+ - options :*IHubOptions<TListeners>* Server communication ile ilgili options bilgileri.Zorunlu degil.
+
+**[listeners :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/signalr.interface.ts#L16)** Client tarafta server tarafindan tetiklenecek listener method interface'i
+
+     listeners?: TListeners;
+
+**[methods:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/signalr.interface.ts#L21)** Server tarafta call edilecek method name bilgisi
+   
+
+     methods?: Array<string>;
+
+Örnek
+
+**Client**
+
+*Ortak bir sınıf methodu* 
+
+    interface IMenuHubServerMethods {
+        menuEklendi: (model: IMenu) => void;
+	}
+
+*Server tarafin call edeceği client listener methodu tanımlıyoruz*
+
+    this.menuHub = new Hub<IMenuHubServerMethods, IMenuHubServerMethods>("menuHub",
+                {
+                    methods: ["menuEklendi"]
+                });
+*Crud controller'da model kayit edildikten sonra server tarafta menuEklendi mehtodu call ediliyor*
+
+    afterSaveModel(options: ISaveOptions): void {
+            if (options.isNew) {
+                this.menuHub.methods.menuEklendi(this.model.toJson());
+            }
+        }
+
+  *Dinleyen sayfa konfigurasyonu da aşagidaki şekilde.menuEklendi methodu çagirilince gelen datayi listeye ekliyor.*
+  
+     this.menuHub = new Hub<IMenuHubServerMethods, IMenuHubServerMethods>("menuHub",
+                {
+                    listeners: {
+                        menuEklendi: menu => {
+                            this.$scope.$apply(() => {
+                                this.gridData.unshift(menu);
+                                this.logger.toastr.info({ message: 'Yeni menu eklendi' });
+                            });
+                        }
+                    }
+                });
+
+**Server**
+
+    [HubName("menuHub")]
+        public class MenuHub : Hub
+        {
+            public void MenuEklendi(MenuCrudDtoModel model)
+            {
+                Clients.Others.menuEklendi(model);
+            }
+        }
+
+
+***
