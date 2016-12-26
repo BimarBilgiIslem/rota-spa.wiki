@@ -668,3 +668,43 @@ Raporu PDF olarak inline açma
 
 
 ***
+
+#Localization
+
+Bu servis localization ile ilgili işlemleri yapmak için kullanılan servistir.Contoller üzerinde `this.localization` şeklinde erişilebilir.
+
+> Localization ile ayrıntılı bilgi için Localization sayfasına bakabilirsiniz
+
+###Properties & Methods
+
+**[currentLanguage:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/localization.interface.ts#L28)** [obj] Aktif dil bilgisi ile ilgili bilgileri verir
+
+    currentLanguage: ILanguage;
+
+**[getLocal:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/localization.interface.ts#L35)** [Method] Verilen key bilgisine göre aktif dil karşılığını verir
+
+    getLocal(key: string): string;
+
+
+**[getLocal:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/localization.interface.ts#L43)** [Method] Verilen key bilgisine göre aktif dil karşılığını format'lı olarak verir
+
+    getLocal(key: string, ...params: string[]): string;
+
+Örnek:
+
+	//rota.confirmdeleteitem = 'Are you sure to delete {0} ?'
+    this.localization.getLocal('rota.confirmdeleteitem','Acme Company');
+
+
+**[getLocal :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/localization.interface.ts#L51)** Verilen key bilgsine göre aktif dil karşışığını local context'e (scope) göre parse ederek verir.
+
+     getLocal(key: string, scope: any): string;
+
+Örnek:
+
+    //rota.confirmdeleteitem = 'Are you sure to delete {{message}} ?'
+    getLocal('rota.confirmdeleteitem',{message:'Acme Company'});
+
+
+***
+
