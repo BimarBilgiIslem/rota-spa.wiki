@@ -474,3 +474,44 @@ controller : Modal pencerede kullanılacak controller'in adi.Zorunlu değil.
 
 
 ***
+#Caching
+
+Client cache'leme ile ilgili methodları barındıran servistir.Controller'da `this.caching` olrak erişilebilir.Eger erişilebilir değil ise "Caching" olarak inject edilebilir.
+
+> **Önemli** : Local ve Session storagelar unavailable olması durumunda  [CookieStorage](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/caching.service.ts#L91) kullanılmaktadir
+
+Tüm cacheleme sınıflari [ICacher](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/caching.interface.ts#L4) sınıfını implemente ettiğinden aşagidaki methodlar ortakdir.
+
+**[get :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/caching.interface.ts#L10)** Storage'dan verilen key bilgisine göre cache'lenen datayi döndürür
+
+    get<TModel extends IBaseModel>(key: string): TModel;
+
+
+**[store :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/caching.interface.ts#L16)** Verilen key bilgisine göre iligili storage'a value datasını kayit eder.
+
+    store(key: string, value: any): void;
+
+
+**[remove :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/caching.interface.ts#L21)** Verilen key bilgisine göre ilgili storage'dan datayi siler.
+
+    remove(key: string): void;
+
+
+###Properties
+
+**[localStorage :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/caching.interface.ts#L38)** LocalStorage kullanılarak caching işlemlerini yapar
+
+    localStorage: ICacher;
+
+
+**[sessionStorage :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/caching.interface.ts#L42)**: SessionStorage kullanarak caching işlemlerini yapar
+
+     sessionStorage: ICacher;
+
+
+**[cookieStorage :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/caching.interface.ts#L50)** Cookie kullanarak caching işlemlerini yapar.
+
+    cookieStorage: ICacher;
+
+
+***
