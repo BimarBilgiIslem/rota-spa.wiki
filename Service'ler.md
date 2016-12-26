@@ -515,3 +515,97 @@ Tüm cacheleme sınıflari [ICacher](https://github.com/BimarBilgiIslem/rota-spa
 
 
 ***
+
+#Validators
+
+Bu servis controller üzerindeki client validasyon işlemleri için kullanılır.BaseCrudController'da `this.validators` olarak erişilebilir.
+
+> Detaylı *Validasyon* işlemleri için Validasyon sayfasını inceleyebilirsiniz.
+
+###Properties & Methods
+
+**[validators:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L62)** [Array] Eklenen tüm validasyon'ların listesi
+
+    validators: IValidationItem[];
+
+
+**[addValidation :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L69)** [Method] Yeni validasyon ekleme.
+
+    addValidation(item: IValidationItem): IValidators;
+
+####Parameters
+item : [IValidationItem](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L27)  Eklenecek validasyon objesi
+
+*Return Type : IValidators* 
+
+**[getValidation :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L74)** [Method] Validator adına göre validasoyn bilgisini getirir.
+
+    getValidation(name: string): IValidationItem;
+
+**[removeValidation :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L79)** [Method] Validasyon adina göre ilgili validasyonu siler.
+
+    removeValidation(name: string): void;
+
+###IValidationItem 
+
+Validasyon bilgisidir.Yapısı aşagidaki gibidir.
+
+**[func:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L31)** [Event] Validasyon yapılacak event.TriggerOn enum bilgisine göre farkli anlarda çalışabilir.Zorunludur
+
+     func: (args: IValidationArgs) => IP<IValidationResult> | IP<any>;
+
+####Parameters
+args : *IValidationArgs* Validasyon ile ilgili argument bilgileri
+*Return Type: IValidationResult Validasyon mesajini içeren obje*
+
+**[name :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L35)** Validasyon adı.Zorunlu değildir
+
+    name?: string;
+
+> **Önemli** : Eger ilgili validasyon [rtValidator](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtvalidator) directive ile kullanılacak ise name attr zorunludur
+
+**[enabled :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L39)** Validasyon enable/disable.Varsayilan true dur
+
+    enabled?: boolean;
+
+
+**[order :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L43)** Validasyon çalışma sırası.Varsayilan ekleme sırasıdır.Zorunlu degildir
+
+    order?: number;
+
+**[crudFlag :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L47)** Validasyonun controller'da hangi modlarda çalişacagi bilgisidir.Create,Update,Delete degerleri alabilir.Eger validasyon triggerOn "Action" içeriyorsa anlamlıdır.
+
+    crudFlag?: CrudType;
+
+**[triggerOn:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L51)** Validasyonun hangi zamanlar tetiklenecegini ifade eder.Action,Blur ve Change degerlerini alabilir.Varsayılan Action ve Blur'dur.
+
+    triggerOn?: TriggerOn;
+
+> **Önemli** :Blur ve Change trigger secenekleri sadece [rtValidator](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtvalidator) ile kullanılmaktadır
+
+###IValidationArgs 
+Validasyon methoduna parametre olrak geçilir ve validasyon ile ilgili bilgileri verir.
+
+ validator: *IValidationItem* Çalişan validasyon objesi
+ modelValue?: *any* Blur veya Change triggerOn tiplerinde ilgili control icersindeki value bilgisidir
+ triggeredOn: *TriggerOn* TriggerOn bilgisi
+
+> **Önemli :** Eger validasyon Blur veya Change trigger tipinde çalişiyorsa modelValue bilgisi dolu gelicektir.Action trigger tipinde çalişiyor ise ilgili value bilglsi `this.model`üzerinden alinmalidir.
+> 
+> Aşagidaki şekilde model bilgisi alınabilir.
+> 
+>     const value = args.triggeredOn === TriggerOn.Action ? this.model.shortcut : args.modelValue;
+
+###IValidationResult 
+Validasyon method sonucunda validasyon error mesaj bilgisini implemente eden interface.
+
+**[message :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L10)** Validasyon mesajı
+
+    message?: string;
+
+**[messageI18N :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/validators.interface.ts#L14)** Validasyon mesaji localizaed key bilgisi
+
+     messageI18N?: string;
+
+
+***
