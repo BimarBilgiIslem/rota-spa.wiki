@@ -335,3 +335,142 @@ CurrentUser ,authorizedCompaines ve CurrentCompany bilgileri aşagidaki image'da
 
 ***
 
+#Dialogs
+
+Bu servis [bootstrap modal](http://angular-ui.github.io/bootstrap/#/modal) servisini kullanarak,kullanıcı interaction işlemleri için gerekli olan modal işlemleri implemente eder.Modal açma,confirm,progress,prompt,fileUpload,imageCropping gibi işlemler yapalabilir. `this.dialogs` şeklinde Controller'dan bu servise erişilebilir.
+
+
+Aşagida tanımlı tüm modal methodların options bilgileri [IDialogOptions](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L5) sınıfında türemiştir.Aşagida parametreler her modal için ortakdir
+
+ - message : Modal de gösterilecek message bilgileri. (showModal hariç)
+ - title : Modal header title bilgisi (showModal hariç)
+ - okText : Positif button caption bilgisi (showModal hariç)
+ - windowClass : Modala verilecek extra class bilgisi
+
+###Methodlar
+
+**[showReport:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L204)** Bu method ,modal pencere içerisinde rdp raporlarını göstermek için kullanılır.
+
+    showReport(options: IReportOptions): ng.IPromise<any>;
+
+####Parametreler
+
+options : reportName ve reportViewerUrl parametrelerini içeren objedir.reportName rdp server name adidir.zorunludur.
+*Return Type : Promise*
+
+
+**[showDialog:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L209)** Basit bir modal pencere acar.
+
+    showDialog(options: IDialogOptions): ng.IPromise<any>;
+  Örnek
+
+    this.dialogs.showDialog({ message: 'Hello world', title: 'Greeting' });
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/dialog.PNG)
+
+
+**[showConfirm:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L214)** Kullanıcıdan onay almak için kullanılır.
+
+ 
+
+    showConfirm(options: IConfirmOptions): ng.IPromise<any>;
+
+ Örnek
+
+    this.dialogs.showConfirm({ message: 'Are you six fingered man ?', title: 'Confirm six finger', okText: 'Yes its me', cancelText: 'Nop' });
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/confirm.PNG)
+
+
+**[showProgress:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L219)** LogRunning işlemlerde kullanıcıyı ilerleme hakkında bilgi vermek için kullanılır
+   
+
+
+     showProgress(options: IProgressOptions): IProgressModalInstance;
+Örnek
+
+    const result = this.dialogs.showProgress({title: 'Bitmedi gitti..',percent : 50 });
+    //IModalInstance percent oranı 100 yapıldıgı zaman,modal kapanır
+    result.percent = 100;
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/process.PNG)
+
+
+ 
+**[showPrompt :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L224)**  Kullanıcı bilgi girişi yapılan prompt modal.
+
+    showPrompt(options: IPromptOptions): ng.IPromise<any>;
+
+Örnek
+
+    this.dialogs.showPrompt({ subTitle: 'Değer giriniz', initValue: 'Varsayilan değer',title:'Bilgi girişi' });
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/prompt.PNG)
+
+*Örnek olarak edukkan [stok min limit girişi](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.controller.ts#L217) örneğine bakabilirsiniz*
+
+**[showFileUpload :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L229)** Dosya file upload yapmak için kullanılır
+
+
+    showFileUpload(options?: IFileUploadOptions): ng.IPromise<ICroppedImageUploadResult | IFileInfo>;
+
+Örnek:
+
+    this.dialogs.showFileUpload({ allowedExtensions: '.png,.jpeg' });
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/fileupload.PNG)
+
+> IFileUploadOptions'ayarlarındaki [showImageCroppingArea](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L119) sadece image upload ayarları için kullanılır ve dosya seçiminden sonra clipping area paneli göstererek sadece image'in belli bir bölümünü seçmenize izin verir.Örnek için Edukkan uygulamasındaki [urunResmiEkle](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.controller.ts#L188) methodunu inceleyiniz
+
+
+
+**[showImageCropping :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L235)** Image seçim alanını gösterir.showFileUpload ile beraber kullanılabilir.
+
+
+    showImageCropping(options?: IImageCroppingOptions): ng.IPromise<ICroppedImageUploadResult>;
+
+
+Örnek:
+
+    this.dialogs.showFileUpload({ allowedExtensions: '.png' }).then((file: IFileInfo) => {
+                this.dialogs.showImageCropping({ imageFile: file }).then((croppedImage: ICroppedImageUploadResult) => {
+                });
+            });
+
+  
+
+**[showModal :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L242)** Verilen parametrelere göre Modal pencere açar.
+
+    showModal<TResult extends IBaseModel>(options: IModalOptions): ng.IPromise<TResult>;
+
+>  Modal pencere ile ilgili ayrıntılı bilgi için BaseModalController 'i inceleyebilirsiniz
+
+####Parametreler
+options : [IModalOptions](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L150)  Modal pencere ayarları.[Angular BootStrap Modal](http://angular-ui.github.io/bootstrap/#/modal) ayar sınıfından miras alınmıştır.
+
+
+####IModalOptions
+
+[templateUrl](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L154): Modal pencere'de açılacak olan HTML template'in relative path bilgisi.Zorunlu
+[controllerUrl](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L158) : Modal pencerenin controller dosyasının fiziksel dosya relative path bilgisi.Zorunlu değil
+
+> **Önemli** : Modal pencereyi controller kullanmadan açabiliriz.Bu durumda "[BaseModalController](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basemodalcontroller.ts)" modal'ın varsayılan controller'ı olarak set edilecektir.Bu controller'a service inject edebilmek için
+> [instanceOptions.services](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L145) array property'sini kullanabilirsiniz.
+
+
+
+[instanceOptions](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L133) : Modal pencerenin kullanacagi parametrelerin verildiği interface.
+
+ - model : Modal pencerenin model bilgisi
+ - params : Model dışında gönderilecek ek parametreler
+ - services : **Eger harici controller dosyası kullanmıyorsak**,modal pencerede kullanmak üzere,BaseModalController'a geçilecek service dizisi.
+
+
+controller : Modal pencerede kullanılacak controller'in adi.Zorunlu değil.
+
+
+*Return Type : Promise<> Modal pencerinin hangi tipte interface döndürecegi bilgisidir.Generic olarak TResult  belirtilir*
+
+
+
+***
