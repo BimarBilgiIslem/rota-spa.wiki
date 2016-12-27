@@ -89,6 +89,11 @@ Model ile ilgili  base implementasyonları sağlayan abstract controller'dir.Bas
     class BaseModelController<TModel extends IBaseCrudModel> extends BaseController
 
 
+Aşagidaki sistem builtin servisleri inject olmaktadir
+
+ - $q: ng.IQService;
+ -  $http: ng.IHttpService;
+
 ###Methods
 
 **[getModel :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basemodelcontroller.ts#L45)** Temel model fetch methodu.Bu method model bilgisini set etmek için kullanılır.
@@ -114,8 +119,6 @@ modelFilter: *IBaseModelFilter* Model bilgisini cekmek icin gerekli olan filtre 
 
 ####Parametreler
 model : *TModel | IBaseListModel<TModel> | IPagingListModel<TModel>* Model yüklendikten sonra,controller tipine göre single model,liste model veya paging list model döndürür
-
-
 
 
 
