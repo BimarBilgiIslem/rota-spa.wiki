@@ -547,7 +547,7 @@ buttonlarını içerir
 
 Buttonlar modelin dirty durumuna,formun valid olma durumuna ve yeni/düzeltme moduna göre disable veya enable olur.
 
-BaseCrudController'da tetikledigi eventler aşagidaki gibidir.İhtiyac olursa bu eventler override edilebilir
+BaseCurudController'da tetikledigi eventler aşagidaki gibidir.İhtiyac olursa bu eventler override edilebilir
 
  - *Yeni Kayıt* : initNewModel()
  - *Kaydı Kopyala* : initNewModel(true)
@@ -556,9 +556,18 @@ BaseCrudController'da tetikledigi eventler aşagidaki gibidir.İhtiyac olursa bu
  - *Geri Al* : revertBack()
  - *Sil* : initDeleteModel()
 
-> Buttonların görünürlükleri ile ilgili BaseCrudController sayfasına bakmalısınız.
+> Buttonların görünürlükleri ile ilgili [BaseCrudController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basecrudcontroller) sayfasına bakmalısınız.
 Edukkan urun crud sayfasındaki [örneğe](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.html#L2) bakabilirsiniz
 
+####Button Shortcuts
+
+Her button'a atanmiş kısayollar mevcuttur.Aşagidaki gibidir.
+
+ - Yeni Kayıt (**ctrl +ins**)
+ - Kaydet (**ctrl + enter**)
+ - Kaydet & Devam et (**ctrl+shift+ins**)
+ - Geri Al (**shift+del**)
+ - Sil (**ctrl+del**)
 
 ***
 #rtListButtons
