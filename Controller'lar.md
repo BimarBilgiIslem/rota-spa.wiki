@@ -123,7 +123,6 @@ model : *TModel | IBaseListModel<TModel> | IPagingListModel<TModel>* Model yükl
 
 
 ***
-
 #BaseCrudController
 
 Bu controller detay form sayfalarının CRUD işlemlerinden sorumludur.[BaseModelController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basemodelcontroller)'den miras alır.
@@ -419,7 +418,24 @@ message?: string;
             this.routing.go("shell.content.musteri.vadeler.liste");
         }
 
+### ICrudServerResponseData
 
+Save & Delete işlemi sonucunda server taraftan beklenen interface tipidir.
 
+**entity :** Modelin server tarafta update/create edildikten sonra ki güncel hali.
+
+    entity?: IBaseCrudModel,
+
+**warningMessages :** Server taraftan dönen warning mesajları
+
+    warningMessages?: Array<string>;
+
+**successMessages :** Server taraftan dönen success mesajları
+
+    successMessages?: Array<string>;
+
+**infoMessages :** Server taraftan dönen info mesajları
+
+    infoMessages?: Array<string>;
 
 ***
