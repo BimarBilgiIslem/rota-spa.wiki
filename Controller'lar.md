@@ -79,3 +79,44 @@ Aşagidaki sistem builtin servisleride inject olmaktadir
 
 
 ***
+#BaseModelController
+
+> **Önemli** : BaseModelController miras almak yerine,bu controllari miras alan diğer controller'lar kullanılmalıdır (BaseCrudController,BaseListController...)
+
+Model ile ilgili  base implementasyonları sağlayan abstract controller'dir.BaseController'dan miras alir.Asenkron model çagirimi,model erişimi,error yönetimi vs. gibi işlemlerden sorunludur.Tanımlama yaparken generic model tipini belirtmemiz gerekmektedir.Model `IBaseCrudModel`'i extend etmesi gerekiyor.
+   
+
+    class BaseModelController<TModel extends IBaseCrudModel> extends BaseController
+
+
+###Methods
+
+**[getModel :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basemodelcontroller.ts#L45)** Temel model fetch methodu.Bu method model bilgisini set etmek için kullanılır.
+
+> Miras alan controllerde otomatik olarak veya konfigurasyona göre bu method çagirilmaktadir.Direk çağırım **olmamalıdır**
+
+    abstract getModel(modelFilter?: IBaseModelFilter): ng.IPromise<TModel> | TModel | ng.IPromise<IBaseListModel<TModel>> |
+            IBaseListModel<TModel> | ng.IPromise<IPagingListModel<TModel>> | IPagingListModel<TModel>;
+
+####Parametreler
+modelFilter: *IBaseModelFilter* Model bilgisini cekmek icin gerekli olan filtre bilgisidir.Örnegin,BaseCrudController'de ilgili kaydın filtresi {id: 5} şeklinde olabilir.Listeleme sayfalarında ise filtre kriterleridir.
+
+*Return Type : Override eden Controller tipine göre Literal Object,Array veya Promise olabilir.Promise datası Object veya Array olmali*
+
+**[loadedModel :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basemodelcontroller.ts#L51)** Model yüklendikten sonra çalışan method.
+
+    loadedModel(model: TModel | IBaseListModel<TModel> | IPagingListModel<TModel>): void
+
+
+> **Önemli**: loadedModel eger override edilecekse,base loadedModel call edilmeli.
+> 
+>     super.loadedModel(model);
+
+####Parametreler
+model : *TModel | IBaseListModel<TModel> | IPagingListModel<TModel>* Model yüklendikten sonra,controller tipine göre single model,liste model veya paging list model döndürür
+
+
+
+
+
+***
