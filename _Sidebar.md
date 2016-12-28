@@ -20,3 +20,8 @@
 [rtValidator](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtvalidator),
 [rtTabs](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rttabs),
 [rtInclude](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtinclude)
+###Controllers
+[BaseController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basecontroller),
+[BaseModelController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basemodelcontroller),
+[BaseCrudController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basecrudcontroller),
+[BaseListController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#baselistcontroller)
