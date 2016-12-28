@@ -463,3 +463,203 @@ Save & Delete işlemi sonucunda server taraftan beklenen interface tipidir.
     infoMessages?: Array<string>;
 
 ***
+
+#BaseListController
+
+Bu controller filtreleme & listeleme sayfaları için kullanılan base controller'dur.[BaseModelController'dan](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basemodelcontroller) miras almaktadır.Genel olarak filtre kriterleri ve gridden oluşmaktadir.Ayrıca [rtListButtons](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtlistbuttons) eventlerini handle eder.
+
+> **ÖNEMLİ : En az bir adet parametresiz [rtGrid](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtgrid) directive'i içermelidir.**
+
+Controller class tanımı 2 adet generic tip alır.
+
+ 1. TModel
+ 2. TModelFilter
+
+**TModel**,grid datasının hangi model interface'inin arrayi olacağını ifade eder.
+**TModelFilter** grid datasini cekerken kullanacagimiz filtrenin tipini ifade eder.
+
+    class BaseListController<TModel extends IBaseCrudModel, TModelFilter extends IBaseListModelFilter>
+
+> Filter interface'i  `IBaseListModelFilter`den miras almalı 
+> 
+>     interface ITodoFilter extends IBaseListModelFilter {
+>        ...
+>     }
+
+
+###Constructor
+
+    constructor(bundle: IBundle, options?: IListPageOptions)
+
+####Parametreler
+**bundle :** IBundle Sistem ve sayfaya özel injection servislerini barındıran dictionary
+**options:** IListPageOptions Listeleme sayfasının ayarlarını içeren object
+
+###Properties
+
+**gridApi:** Varsayilan grid api bilgisi.Api hakkında bilgiyi [ui-grid docs'dan](http://ui-grid.info/docs/#/api/ui.grid.class:GridApi) alabilirsiniz.
+
+     gridApi: uiGrid.IGridApi
+
+**gridOptions :** Varsayilan grid'in ayarları.Grid options hakkında bilgiyi [ui-grid docs'dan](http://ui-grid.info/docs/#/api/ui.grid.class:GridOptions) alabilirsiniz.
+
+    gridOptions: IGridOptions<TModel>
+
+**gridData :** Varsayılan gridin data'sı
+
+    gridData: IBaseListModel<TModel>
+
+**gridSeletedRows :** Varsayilan griddeki seçili olan satirlar.Seçim işlemi icin [rtGrid](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtgrid) directive'ini inceliyiniz.
+
+    gridSeletedRows: IBaseListModel<TModel>
+
+**filter :**Filtre kriterlerini tanımladigimiz filtre objesi.HTML tarafinda `vm.filter.****` şeklinde tanımlanmalı
+
+    filter: TModelFilter
+
+
+**getGridColumns :**Varsayılan grid'in kolon bilgilerini döndüren method.Bu method'da ayrıca gridin options bilgileride guncellenebilir.
+
+    abstract getGridColumns(options: IGridOptions<TModel>): uiGrid.IColumnDef[]
+
+Örnek :
+
+Aşağıdaki örnek'te gridin kolon bilgilerini döndürmenin dışında,showDeleteButton özelliği set edilmiştir
+
+    getGridColumns(options: IGridOptions<IKategori>): uiGrid.IColumnDef[] {
+            options.showDeleteButton = false;
+            return [
+                {
+                    field: 'kategoriAdi',
+                    displayName: 'Kategori Adi',
+                    width: '40%'
+                },
+                {
+                    field: 'ustKategoriAdi',
+                    displayName: 'Ust Kategori',
+                    width: '*'
+                }
+            ];
+        }
+
+**clearAll :** Grid ve filtre bilgisini temizler
+
+    clearAll(): void
+
+**clearGrid :** Grid'i temizler
+
+    clearGrid(): void
+
+**clearSelectedRows :**Seçili olan satırların seçimini kaldırır
+
+    clearSelectedRows(): void
+
+**initSearchModel :** [rtListButtons](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtlistbuttons) Ara buttonun handler'idir.Exceptional durum haric override edilmemelidir.Onun yerine getModel methodu kullanılmalı
+
+    initSearchModel(pager?: any): ng.IPromise<IBaseListModel<TModel>> | ng.IPromise<IPagingListModel<TModel>>
+
+**goToDetailState :** Varsayılan grid'in edit butonuna bastıgımızda bu method çalışır.Ayrıca [rtListButtons](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtlistbuttons) directive'indeki *Yeni*  butonuna bastigimizda da bu method çalışır ve `id` parametresi `undefined` gider.
+
+     goToDetailState(id: string): ng.IPromise<any>
+
+####Parametreler
+id : *string* İlgili satirin id değeri.Yeni kayit'ta ise undefined gidicektir.
+
+**initDeleteModel :** Grid üzerinde sil butonuna bastiginda ilk çalişan event.Exceptional durumlar hariç kullanılmaması gerekir.Bunun yerine deleteModel methodu kullanılmalı.
+
+    initDeleteModel(id: number): ng.IPromise<any>
+
+####Parametreler
+id : *number* İlgili satirin id değeri.
+
+ **initDeleteSelectedModels :** Seçili olan satirları silmek için kullanılır.Exceptional durumlar hariç kullanılmaması gerekir.Bunun yerine deleteModel methodu kullanılmalı.Seçili olan satirlarin id bilgisi dizi olarak deleteModel methodu gecilir.
+
+    initDeleteSelectedModels(): ng.IPromise<any>
+
+**deleteModel :** Grid üzerinde sil butonuna bastiginda çalişan event.İlgili modele ait silme işlemini bu method'ta yapmaliyiz.
+
+     deleteModel(id: number | number[]): ng.IPromise<any> | void
+
+####Parametreler
+id : *number* İlgili satirin id değeri veya seçilen satırların id dizi bilgisi.
+*Return Type Promise veya void olabilir*
+
+##IListPageOptions 
+
+
+**editState :** Listeleme sayfasının detay sayfa olarak hangi state'e gidecegini bu ayar ile belirtiyoruz.Eger dinamik olarak custom bir state'e yönelenmesini istiyorsak goToDetailState methodunu override etmeliyiz
+     
+    editState: string;
+
+
+**pagingEnabled :** Varsayilan grid'de paging olup/olmayacagi ayarı.Varsayilan true.
+   
+    pagingEnabled?: boolean;
+
+**pageSize :** Varsayilan grid'de eger paging enabled ise,grid'in pageSize bilgisi
+
+    pageSize?: number;
+   
+**showMesssage :** Listeleme sayfassındaki rota'dan gelen mesajları disable eder
+
+    showMesssage?: boolean;
+   
+**listButtonVisibility :** [rtListButtons](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive%27ler#rtlistbuttons) üzerindeki buttonlarin görünürlüklerini ayarladıgımız object.
+
+    listButtonVisibility?: IListButtonsVisibility;
+Örnek
+
+    this.listPageOptions.listButtonVisibility.deleteSelected = false
+    
+ **storeFilterValues :** Girilen filtre bilgilerini sessionStore'a kayit ederek aynı listeleme sayfasına tekrar girdigimizde filtre bilglirini geri yüklemeye yariyor.Varsayilan false.
+     
+    storeFilterValues?: boolean;
+
+##IGridOptions
+
+**showEditButton :** Varsayılan grid üzerindeki düzeltme butonu'nun visibility'sini ayaralar
+ 
+    showEditButton?: boolean;
+
+**showDeleteButton :**Varsayılan grid üzerindeki silme butonu'nun visibility'sini ayaralar
+
+    showDeleteButton?: boolean;
+
+**rowFormatter :**   Grid satir renklendirmesi için kullanılır
+
+    rowFormatter?(row: uiGrid.IGridRowOf<TModel>): string;
+####Parametreler
+row : `uiGrid.IGridRowOf<TModel>` Satir row bilgisi
+*Return Type satira verilecek style class adi bilgisi olmali*
+
+Örnek 
+
+      getGridColumns(options: IGridOptions<IUrun>): uiGrid.IColumnDef[] {
+            options.rowFormatter = (row) => {
+                return row.entity.stokMiktari <= this.urunApi.minStokMiktari ?           'kritikStokMiktari' : '';
+            }...
+Yukardaki örnekte ürün stok miktarı minStok miktarından düşük ise ilgili rowun class'ina  'kritikStokMiktari' atanıyor.
+
+
+**showContextMenu :** Varsayılan grid üzerinde eger context menu göstermek istiyorsak bu özellik kullanılmalı.
+ 
+    showContextMenu?: boolean;
+
+> **Önemli**: Context menü HTML content tanımlama yaparken ilgli template id'si contextmenu.html olmali
+
+Örnek
+ 
+
+    options.showContextMenu = true;
+
+Context menuyu aktif ettikten sonra ilgili template'i tanımlıyoruz
+
+    <script id="contextmenu.html" type="text/ng-template">
+        <ul class="contextmenu">
+            ....
+        </ul>
+    </script>
+
+*Örnek için edukkan [urunler sayfasına](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urunler.html#L37) bakabilirsiniz*
+
+***
