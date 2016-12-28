@@ -83,7 +83,7 @@ Aşagidaki sistem builtin servisleride inject olmaktadir
 
 > **Önemli** : BaseModelController miras almak yerine,bu controllari miras alan diğer controller'lar kullanılmalıdır (BaseCrudController,BaseListController...)
 
-Model ile ilgili  base implementasyonları sağlayan abstract controller'dir.BaseController'dan miras alir.Asenkron model çagirimi,model erişimi,error yönetimi vs. gibi işlemlerden sorunludur.Tanımlama yaparken generic model tipini belirtmemiz gerekmektedir.Model `IBaseCrudModel`'i extend etmesi gerekiyor.
+Model ile ilgili  base implementasyonları sağlayan abstract controller'dir.BaseController'dan miras alir.Temel görevi,asenkron model çagirimi,model erişimi,error yönetimi vs. gibi işlemlerdir.Tanımlama yaparken generic model tipini belirtmemiz gerekmektedir.Model `IBaseCrudModel`'i extend etmesi gerekiyor.
    
 
     class BaseModelController<TModel extends IBaseCrudModel> extends BaseController
@@ -94,9 +94,16 @@ Aşagidaki sistem builtin servisleri inject olmaktadir
  - $q: ng.IQService;
  -  $http: ng.IHttpService;
 
+###Constructor
+
+    constructor(bundle: IBundle, options?: IModelPageOptions)
+####Parametreler
+bundle : *IBundle* Sistem ve sayfaya özel injection servislerini barındıran dictionary
+options : *IModelPageOptions* Model sayfanın nasıl davranacagini ayarlayan settings'ler.
+
 ###Methods
 
-**[getModel :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basemodelcontroller.ts#L45)** Temel model fetch methodu.Bu method model bilgisini set etmek için kullanılır.
+**[getModel :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basemodelcontroller.ts#L45)** *Abstract* temel model fetch methodu.Bu method model bilgisini set etmek için kullanılır.
 
 > Miras alan controllerde otomatik olarak veya konfigurasyona göre bu method çagirilmaktadir.Direk çağırım **olmamalıdır**
 
@@ -119,6 +126,23 @@ modelFilter: *IBaseModelFilter* Model bilgisini cekmek icin gerekli olan filtre 
 
 ####Parametreler
 model : *TModel | IBaseListModel<TModel> | IPagingListModel<TModel>* Model yüklendikten sonra,controller tipine göre single model,liste model veya paging list model döndürür
+
+###IModelPageOptions
+**newItemParamValue** : Varsayilan *id* parametresinin varsayilan degeri olan "*new*" degerini override etmek için kullanılır.
+
+    newItemParamValue?: string 
+
+**newItemParamName** : Varsayilan unique "*id*" parametresinin adını override etmek için kullanılır.
+   
+    newItemParamName?: string;
+
+**initializeModel :** true verilirse,initModel methodunu çaliştirarak,getModel'i tetikler.Miras alan controller'a göre farkli degerler alabilir.
+
+> Örnegin ListController'da eğer true verilirse,controller yüklenir yüklenmez getModel methodu çalişir ve grid'i bind eder.
+
+ 
+    initializeModel?: boolean;
+
 
 
 
