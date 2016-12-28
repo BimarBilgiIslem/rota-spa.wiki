@@ -21,7 +21,7 @@ Aşagidaki kod shell page'i (Header,Body,Footer) yükler.
 
 ##Global Environment Object
 
-Rota framework'u server taraftan set edilen bazi konfigurasyon bilgilerine ihtiyaç duymaktadir.Bu bilgiler uygulama start olmadan global `window.__globalEnvironment` obje'sine set edilmelidir.Framework initizlize olmadan set edeilmelidir.
+Rota framework'u server taraftan set edilen bazi konfigurasyon bilgilerine ihtiyaç duymaktadir.Bu bilgiler uygulama start olmadan global `window.__globalEnvironment` obje'sine set edilmelidir.Framework initiaalize olmadan set edilmelidir.
 
 
 Örnek olarak aşağıdaki kod kullanılabilir,Value bilgileri server taraftaki configurasyon dosyalarından gelebilir. (web.config vs..)
