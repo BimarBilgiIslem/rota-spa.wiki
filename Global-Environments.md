@@ -10,25 +10,21 @@ MVC uygulamaları için minimal index sayfasi aşagidaki gibi olabilir.
     </head>
     <body>   
         <ui-view name="shell"></ui-view>
-         <script src="~/app/rota/core/require.js" data-main="/app/rota/config/main">
+        <script src="~/app/rota/core/require.js" data-main="/app/rota/config/main">
     </body>
     </html>
 
-Önemli olan base shell state body'e eklenmeli
+Aşagidaki kod shell page'i (Header,Body,Footer) yükler.
 
     <ui-view name="shell"></ui-view>
-
-Ayrıca title kısmı için appTitle rootScope değişkeni kullanılmalı
-
-	<title ng-bind-template="{{appTitle}}"></title>
 
 
 ##Global Environment Object
 
-Rota framework'u server taraftan set edilen bazi konfigurasyon bilgilerine ihtiyaç duymaktadir.Bu bilgiler uygulama start olmadan global `windows.__globalEnvironment` obje'sine set edilmelidir.Index sayfasında initialize edilmelidir.
+Rota framework'u server taraftan set edilen bazi konfigurasyon bilgilerine ihtiyaç duymaktadir.Bu bilgiler uygulama start olmadan global `windows.__globalEnvironment` obje'sine set edilmelidir.Framework initizlize olmadan set edeilmelidir.
 
 
-Örnek olarak aşağaki kod kullanılabilir,Value bilgileri server taraftaki configurasyon dosyalarından gelebilir. (web.config vs..)
+Örnek olarak aşağıdaki kod kullanılabilir,Value bilgileri server taraftaki configurasyon dosyalarından gelebilir. (web.config vs..)
 
     <script>
             (function(w) {                  
@@ -51,10 +47,10 @@ Rota framework'u server taraftan set edilen bazi konfigurasyon bilgilerine ihtiy
             })(this);
         </script>
 
+###IGlobalEnvironment
 
 
-
-###Parametreler /**
+####Parametreler
 
 **appVersion :** Uygulama versiyonu.Production'da cacheBusting ile beraber js cache'leme için kullanılır.Debug modda unique deger atilarak cache'leme iptal edilir.
      
