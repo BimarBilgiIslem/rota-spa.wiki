@@ -347,6 +347,8 @@ Aşagida tanımlı tüm modal methodların options bilgileri [IDialogOptions](ht
  - okText : Positif button caption bilgisi (showModal hariç)
  - windowClass : Modala verilecek extra class bilgisi
 
+> **Önemli :** Tüm modal pencereler sonuc olarak promise döndürür.Eger başarili kapatılırsa sonuc promise'i resolved,değilse rejected şeklinde promise'in state'ini set eder
+
 ###Methodlar
 
 **[showReport:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L204)** Bu method ,modal pencere içerisinde rdp raporlarını göstermek için kullanılır.
@@ -470,8 +472,6 @@ controller : Modal pencerede kullanılacak controller'in adi.Zorunlu değil.
 
 
 *Return Type : Promise<> Modal pencerinin hangi tipte interface döndürecegi bilgisidir.Generic olarak TResult  belirtilir*
-
-
 
 ***
 #Caching
