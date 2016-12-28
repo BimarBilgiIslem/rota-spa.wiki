@@ -394,9 +394,13 @@ Görevi ;
 
     <rt-grid></rt-grid>
 
+Varsayilan olarak edit/sil button grubu her satir için eklenir,istenirse bu buttonlar kaldirılabilir.
+
+![enter image description here](https://dl.dropboxusercontent.com/u/31471810/grid.PNG)
+
 Edukkan uygulamasındaki urunler [grid örneğine](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urunler.html#L35) bakabilirsiniz
 
-> Listeleme sayfalarındaki detaylı kullanım için BaseListController sınıfına bakabilirsiniz.
+> Listeleme sayfalarındaki detaylı kullanım için [BaseListController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#baselistcontroller) sınıfına bakabilirsiniz.
 
 ###Attributes
 
@@ -436,6 +440,7 @@ Eger grid'de tüm özelliklerini aktif etmek istiyorsak,kısaca aşagidaki gibi 
 **[height:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtGrid.ts#L16)** [Attr] Gridin yüksekligidir.Pixel olarak tanımlanmalıdır.
 
     height: number;
+
 
 
 ***
