@@ -663,3 +663,72 @@ Context menuyu aktif ettikten sonra ilgili template'i tanımlıyoruz
 *Örnek için edukkan [urunler sayfasına](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urunler.html#L37) bakabilirsiniz*
 
 ***
+#BaseModalController
+
+Modal pencerelerde kullanılacak controller'ların base controller'dur.[BaseModelController'dan](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basemodelcontroller) miras alir.Temel görevi modal implemantasyonlarıdır.
+
+
+> **ÖNEMLİ** : Modal pencereler custom controller belirtmeden açılırsa,varsayılan controller BaseModalController'dür.
+> 
+> 
+> Modal işlemleri için [Dialogs](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#dialogs) servisini inceleyiniz
+> Angular Bootstrap Model servisi icin [bu dökümanı](http://angular-ui.github.io/bootstrap/#/modal) inceleyiniz
+
+###Properties
+
+**$uibModalInstance :** Angular Bootstrap Modal instance objesi
+
+    $uibModalInstance: ng.ui.bootstrap.IModalServiceInstance;
+
+**instanceOptions :** Modal pencereye controller'dan gecilen parametre bilgileri.Model,params ve services property'lerini içerir.
+
+    instanceOptions: IModalInstanceOptions;
+
+**params :**Modal'a instanceOptions'dan gecilen params parametresi
+
+    params: any
+
+###Methods
+
+**modalResult :** Modal pencereyi başarılı şekilde kapatmak için kullanılan method. `Dialogs.showModal` methodunun sonucu resolved promise olucaktir.Verilen parametre modal sonucu olarak dönecektir.Eger parametresiz çağırılırsa `this.model` geriye dönecektir.Custom işler için override edilebilir.
+
+    modalResult(data: any): void 
+
+####Parameters
+data : *any* Sonuc promise'inin datasi
+*Return Type : Resolved Promise* 
+
+**closeModal :** Modal pencereyi başarısız olarak kapatmak için kullanılır.
+
+    closeModal(): void 
+
+####Parameters
+*Return Type : Rejected Promise* 
+
+##IModalInstanceOptions 
+
+**model :** Modal controller'a geçilen model bilgisi
+
+    model?: any;
+
+**params :** Model dışında controller'a gecilen extra parametre'ler
+
+    params?: any;
+
+**services :** Eger custom controler kullanılmaz ise,BaseModalController'a service inject etmek icin kullanılan ve service isimlerini alan dizi
+
+    services?: string[];
+
+Örnek
+
+ Aşagidaki örnek'te csuntom controller tanımlanmadan bir modal açıyoruz.Bu modal'a 'divisionApi', 'musteriApi' service'lerini inject ediyoruz.
+
+     this.dialogs.showModal<IMTUyari>({
+                size: 'lg',
+                templateUrl: 'yenimusteriuyari.tmpl',
+                instanceOptions: { model: uyari, services: ['divisionApi', 'musteriApi'] }
+            }).then((model): void => {
+                if (model.modelState === ModelStates.Detached)
+                    this.model.musteriUyarilar.add(model);
+            });
+
