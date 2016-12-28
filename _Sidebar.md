@@ -25,3 +25,14 @@
 [BaseModelController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basemodelcontroller),
 [BaseCrudController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basecrudcontroller),
 [BaseListController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#baselistcontroller)
+###Services
+[Logger](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#logger),
+[Routing](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#routing),
+[Security](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#security),
+[Dialogs](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#dialogs),
+[Caching](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#caching),
+[Validators](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#validators),
+[Reporting](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#reporting),
+[Localization](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#localization),
+[SignalR](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#signalr),
+[Common](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#common)
