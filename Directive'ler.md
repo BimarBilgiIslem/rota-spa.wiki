@@ -181,7 +181,9 @@ item: Seçili olan model bilgisi
 > Eger ilişkisel tablolar için kullanılacaksa (Rol,KullancıRol tablolari gibi) ngModel bilgisi,map tablosunun istediği yapıda oluşur.CRUD sayfalarda kullanılır.Detay icin [modelProp](https://github.com/BimarBilgiIslem/rota-spa/wiki/Directive'ler#%C3%B6rnek-) attr'une bakınız
 > ####Filtre modu
 > Genellikle listeleme sayfalarında çoklu filtre'nin oluşturulması için kullanılır.Secilen itemler ngModel'e valueProp'ta tanımlanan property'ye göre "array" olarak bind edilir.Örnegin,yukarıdaki image'daki rt-multiselect için seçilen itemların id bilgisi 2,4,6 olsun.ngModel [2,4,6] şeklinde set edilir.
-
+> 
+> **ÖNEMLİ** : rtMultiSelect model bilgisi her zaman initialize edilmesi gerekiyor.Undefined/null model atanmaması gerekiyor.Örnegin,CRUD controllerde,yeni kayit modunde,newModel methodunda initialize
+> edilebilir.Edukkan [urun controller newModel methoduna](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.controller.ts#L142) bakabilirsiniz
 
 ###Binding
 
@@ -279,8 +281,6 @@ Eğer id degeri 5 nolu kullanıcıyı sectigimizde,item model yapısı aşagidak
     }
 
 ![enter image description here](https://dl.dropboxusercontent.com/u/31471810/multisecili.PNG)
-
-
 ***
 
 #rtDatePicker
