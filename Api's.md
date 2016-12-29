@@ -11,8 +11,10 @@ Api'lerin base sınıfı `BaseApi`'dir.Bu api nin görevi,request url'leri ayarl
 
 ####Parametreler
 **bundle** : *IBundle* BuiltIn servisler'i barındıran bundle objesidir
+
 **controller** : *string* Server tarafta varsayilan hangi controller ile çalişacaksa onun adi verilmelidir.Zorunlu değildir.
-**moduleId** : *string* Bu Api cross origin şeklinde kullanılıyorsa moduleId zorunludur.`xDomPath`'de verilen domain key bilgisidir.Oluşacak sorguların absolute oluşmasını sağlar.
+
+**moduleId** : *string* Bu Api cross origin şeklinde kullanılıyorsa moduleId zorunludur.`xDomPath`'de verilen domain key bilgisidir.Oluşacak sorguların absolute oluşmasını sağlar.Detaylı bilgiyi [Cross Origin](https://github.com/BimarBilgiIslem/rota-spa/wiki/Cross-origin-%C3%A7al%C4%B1%C5%9Fma) sayfasından alabilirsiniz
 
 ###Methods
 **fileUpload :** Dosya upload etmek için kullanılan method.
@@ -21,6 +23,7 @@ Api'lerin base sınıfı `BaseApi`'dir.Bu api nin görevi,request url'leri ayarl
 
 ####Parametreler
 file : *IFileInfo* Kullanıcı tarafından seçilen,server'a gönderilecek olan dosyanın bilgilerini barindiran obj.
+
 params : *any* Dosya stream ile birlikte server'a gönderilecek param bilgileri.
 
 Return Type : `Promise<IFileUploadResponseData>`  Server cache guid id bilgisi
