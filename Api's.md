@@ -1,3 +1,32 @@
+#Api'ler nasıl kullanılır
+Aşagidaki adımları kullanarak api'leri controller'a inject edebilirsiniz.
+
+Öncelikle kullanacaginiz api fiziksel dosyasını yüklemeniz gerekiyor.Api'yi kullanacaginiz controller ve api içerisinden aşagidaki gibi yüklüyoruz
+
+urun.controller dosyasi path = `/app/admin/urun/urun.controller.js` 
+urun.api.js dosyasi path  = `/app/admin/urun/urun.api.js`
+
+
+//urun.controller.js 
+
+    import "./urun.api"
+
+şeklinde api dosyasını yüklüyoruz.
+
+> **Not** : Js dosyalarıni  relative veya absolute olarak yükleyebilirsiniz.Bu örnekte controller ile api aynı folder'da oldugunda `./` şeklinde relative parametresi ile kullanılmıştır.Absolute kullanmak isterseniz `admin/urun/urun.api` şeklinde yükleyebilirsiniz.
+
+2 . adım olarak ilgili api'yi controller'a inject etmemiz gerekiyor.Controller adından sonraki parametreler,inject olucak dependecy'lerdir.Buraya istedigimiz kadar api inject edebiliriz.
+
+    App.addController("urunController", UrunController, "urunApi");
+
+3 . adım olarak ilgili api'nin temsil edilecegi controller member değişkenini tanımlamamiz gerekiyor
+
+	urunApi: IUrunApi;
+
+> edukkan uygulamasındaki [urun.controller](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.controller.ts) dosyasina api ekleme ile ilgili göz atabilirsiniz.
+
+	
+
 #BaseApi
 
 Api'ler genel olarak restful service'ler ile iletişim ve bussiness methodlar için kullanılan angular servisleridir.Fayda'sı Controller'ları kirletmemiş ve seperation of concern ilkesine uymuş oluruz.
