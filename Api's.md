@@ -140,3 +140,88 @@ cache : *boolean* Eger true verilirse,Post sorgusu sonucu cache'lenir.Cache key 
 **showSpinner :** Bu flag false set edilirse,sorgu esnasında ajax spinner gösterilmez.Varsayılan true
 
     showSpinner?: boolean;
+
+
+***
+#BaseCrudApi
+
+Bu Api temel CRUD restful service cagirimlerinin kısayol methodlarını içerir.Bu methodlar ve cagirdigi varsayılan restful service action adları aşagidaki tablodaki gibidir.
+
+| Method       	| Action Adı      	|
+|--------------	|-----------------	|
+| getList      	| getlist         	|
+| getPagedList 	| getpagedlist    	|
+| getById      	| getmodelbyid    	|
+| save         	| savechanges     	|
+| delete       	| deletemodelbyid 	|
+
+
+> NOT : Bu server action adlarını `config.crudActionNames` ayarından override edebilirsiniz.
+
+Class tanımında api'nin çalışacagi model interface (`TModel`) bilgisini geçmeliyiz.
+
+    class BaseCrudApi<TModel extends IBaseCrudModel> extends BaseApi
+
+
+###Methods
+
+**getList :** Verilen filter bilgisine göre `GET` requesti ile sorgu çeker.Sonucta Array olmasi beklenir.
+
+    getList(filter?: IBaseModelFilter, controller?: string): ng.IPromise<TModel[]>
+
+####Parametreler
+filter : *IBaseModelFilter* `GET` sorgusunun params bilgisi
+
+controller : *string* Varsayılan controller sışında farkli bir controller kullanılmak isteniyorsa bu parametre kullanılmalı
+
+*Return Type : Promise Array*
+
+**getPagedList :** Verilen filter bilgisine göre `GET` requesti ile sorgu çeker.Sonucta paged data ve toplam satir sayisi bilgilerinin gelmesi beklenir.
+
+    getPagedList(filter?: IBaseModelFilter, controller?: string): ng.IPromise<IPagingListModel<TModel>> 
+
+> Not : filter bilgisinin pageIndex ve pageSize bilgilerini icermesi gerekiyor.Bu isimler [constants](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/config/constants.ts#L84) dosyasında tanımlanmıştır
+
+####Parametreler    
+filter : *IBaseModelFilter* `GET` sorgusunun params bilgisi
+
+controller : *string* Varsayılan controller sışında farkli bir controller kullanılmak isteniyorsa bu parametre kullanılmalı
+
+*Return Type : Promise Array*
+
+
+**getById :** Verilen Id parametresine göre `GET` sorgusu çeker.
+
+    getById(id: number, controller?: string): ng.IPromise<TModel>
+
+####Parametreler    
+id: *number* `GET` sorgusunun params id bilgisi
+
+controller : *string* Varsayılan controller sışında farkli bir controller kullanılmak isteniyorsa bu parametre kullanılmalı
+
+*Return Type : Promise Model*
+
+
+**save :** Model Save işlemi için POST sorgusu cekmek için kullanılır
+
+    save(model: TModel, controller?: string): ng.IPromise<ICrudServerResponseData> 
+
+####Parametreler    
+model: *TModel* `POST` sorgusunun payload bilgisi
+
+controller : *string* Varsayılan controller sışında farkli bir controller kullanılmak isteniyorsa bu parametre kullanılmalı
+
+*Return Type : Promise ICrudServerResponseData*
+
+> ICrudServerResponseData ile ilgili detayli bilgiyi [buradan](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#icrudserverresponsedata) bulabilirsiniz
+
+**delete :** Model silme işlemini yapmak icin verilen id parametresiyle POST sorgusu oluşturur.
+
+     delete(id: number, controller?: string): ng.IPromise<any>
+
+####Parametreler    
+id: *number* `POST` sorgusunun id payload bilgisi
+
+controller : *string* Varsayılan controller sışında farkli bir controller kullanılmak isteniyorsa bu parametre kullanılmalı
+
+*Return Type : Promise*
