@@ -26,6 +26,10 @@
 [BaseCrudController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basecrudcontroller),
 [BaseListController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#baselistcontroller)
 [BaseModalControler](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basemodalcontroller)
+###Apis
+[BaseApi](https://github.com/BimarBilgiIslem/rota-spa/wiki/Api%27s#baseapi)
+[BaseCrudApi](https://github.com/BimarBilgiIslem/rota-spa/wiki/Api%27s#basecrudapi)
+
 ###Services
 [Logger](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#logger),
 [Routing](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#routing),
