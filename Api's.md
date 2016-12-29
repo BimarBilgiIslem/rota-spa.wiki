@@ -1,6 +1,6 @@
 #BaseApi
 
-Api'ler genel olarak restful service'ler ile iletişim ve bussiness methodlar için kullanılır.Böylelikle Controller'ları kirletmemiş ,seperation of concern ilkesine uymuş oluruz.
+Api'ler genel olarak restful service'ler ile iletişim ve bussiness methodlar için kullanılan angular servisleridir.Fayda'sı Controller'ları kirletmemiş ve seperation of concern ilkesine uymuş oluruz.
 
 Api'lerin base sınıfı `BaseApi`'dir.Bu api nin görevi,request url'leri ayarlamak ve request methodları bazında kısayollar sağlamaktır.Ayrıca `fileupload` işlemi'de bu `api` icerisinde sağlanmaktadir
 
@@ -9,6 +9,8 @@ Aşagidaki sistem servis'leri inject edilir
  - $q: angular.IQService;
  - $http: ng.IHttpService;
  - uploader: ng.angularFileUpload.IUploadService;
+
+> **Not :** Belirtmekte fayda var,angular servisleri singleton nesnelerdir.App lifetime boyunca sadece 1 kere yaratılırlar
 
 ###Constructor
 
@@ -140,8 +142,6 @@ cache : *boolean* Eger true verilirse,Post sorgusu sonucu cache'lenir.Cache key 
 **showSpinner :** Bu flag false set edilirse,sorgu esnasında ajax spinner gösterilmez.Varsayılan true
 
     showSpinner?: boolean;
-
-
 ***
 #BaseCrudApi
 
