@@ -4,6 +4,11 @@ Api'ler genel olarak restful service'ler ile iletişim ve bussiness methodlar i�
 
 Api'lerin base sınıfı `BaseApi`'dir.Bu api nin görevi,request url'leri ayarlamak ve request methodları bazında kısayollar sağlamaktır.Ayrıca `fileupload` işlemi'de bu `api` icerisinde sağlanmaktadir
 
+Aşagidaki sistem servis'leri inject edilir
+
+ - $q: angular.IQService;
+ - $http: ng.IHttpService;
+ - uploader: ng.angularFileUpload.IUploadService;
 
 ###Constructor
 
@@ -15,6 +20,33 @@ Api'lerin base sınıfı `BaseApi`'dir.Bu api nin görevi,request url'leri ayarl
 **controller** : *string* Server tarafta varsayilan hangi controller ile çalişacaksa onun adi verilmelidir.Zorunlu değildir.
 
 **moduleId** : *string* Bu Api cross origin şeklinde kullanılıyorsa moduleId zorunludur.`xDomPath`'de verilen domain key bilgisidir.Oluşacak sorguların absolute oluşmasını sağlar.Detaylı bilgiyi [Cross Origin](https://github.com/BimarBilgiIslem/rota-spa/wiki/Cross-origin-%C3%A7al%C4%B1%C5%9Fma) sayfasından alabilirsiniz
+
+###Properties
+    
+ **[caching :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basecrudcontroller.ts#L65)** [Caching](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#caching) servisi
+
+     caching: ICaching;
+
+
+**[logger:](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basecontroller.ts#L64)** [Logger](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#logger) Servisi
+
+    logger: ILogger;
+
+
+**[config :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basecontroller.ts#L76)** App global config bilgilerinin bulunduğu sınıf.
+
+    config: IMainConfig;
+
+**[constants :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basecontroller.ts#L56)** Uygulama genelindeki global constants objesi
+
+    constants: IConstants
+
+**[localization :](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/basecontroller.ts#L84)** [Localization](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#localization) servisi
+
+
+    localization: ILocalization;
+
+
 
 ###Methods
 **fileUpload :** Dosya upload etmek için kullanılan method.
@@ -41,6 +73,7 @@ Return Type : `Promise<IFileUploadResponseData>`  Server cache guid id bilgisi
 
 ####Parametreler
 options: *IRequestOptions* Aşagida detayli aciklanmiştir.
+
 action : *string* Server tarafta call edecegi action adıdır.
 
 	this.get("kasaBilgileri");
@@ -59,7 +92,9 @@ cache : *boolean* Eger true verilirse,Get sorgusu sonucu cache'lenir.Cache key U
 
 ####Parametreler
 options: *IRequestOptions* Aşagida detayli aciklanmiştir.
+
 action : *string* Server tarafta call edecegi action adıdır	
+
 data: *any* Post sorgusu için verilen payload bilgisi
 
 	this.post("kullaniciKaydet",{userName:"sercna.gurbuz"});
