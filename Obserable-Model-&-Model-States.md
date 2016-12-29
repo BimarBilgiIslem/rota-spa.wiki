@@ -1,9 +1,9 @@
+
+#ObserableModel
+
 Model property tracking ve model state değişimlerini takip etmek amacıyla literal object model,recursive olarak Obserable model'e çevrilir.Nested list modeller `IBaseListModel<TModel>` tipinde olmalıdır.
 
 Convert işlemi,[BaseCrudController](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basecrudcontroller) ve [BaseModalController'da](https://github.com/BimarBilgiIslem/rota-spa/wiki/Controller%27lar#basemodalcontroller) server'dan JSON olarak gelen veya literal object olarak geçilen model parametresi `BaseModelController.setModel()`methodunda `ObserableModel`'e çevrilir.
-
-
-#ObserableModel
 
 ObserableModel sınıfı `IObserableModel`'i implemente eder.Bu interface'de `IBaseCrudModel`den miras almaktadir.
 
@@ -167,5 +167,24 @@ Convert işleminde eger literal object'e ait nested `array` var ise bu array'lar
 Anlamsız bir örnek ama yinede konuyu demonstrate ediyor.`Id` toplamlarını verir 
 	
     this.model.filesModels.sum(a => a.id);
+    
+#ModelState
 
-   
+ModelState,modellerin CRUD state bilgisidir.Bu bilgi ile modelin,yaratılıcagi,guncellencegi,silenecegi veya herhangi bir işlem yapılmayacagi gibi bilgiler set edilir.Yeni model yaratıldıgında `modelState` bilgisi `Detached` olarak set edilir.
+
+
+> **ÖNEMLİ** : CRUD sayfalarda `Detached` modeller `toJson()` methodunda elimine edilir ve server'a gönderilmez !
+
+Örnegin
+`modelState` bilgisi
+
+Yeni kayıt eklenecek ise  `Added` 
+	Güncellenecek ise  `Modified` 
+	Silinecek ise `Deleted`
+	Herhangi bir işlem yapılmayacaksa `UnChanged` olmalıdır.
+
+> **ÖNEMLİ :** Property'i kullanıcı tarafindan veya programatik olarak değiştirildiginde bağlı oldugu model'in modelState bilgisi `Modified` 'a set edilir (Eger mevcut state'i `Unchanged` ise)
+> 
+> **ÖNEMLİ** : Eger `IBaseListModel<T>` tipindeki bir nested listeye `add` methodu ile item eklersek ,eklenen modelin `modelState` bilgisi otomatik `Added`'a cekilir.(Eger mevcut state 'i `Detached` ise)
+
+**CRUD işlemlerinde silme,güncelleme gibi işlemler anlık olarak değil,tek bir request'te modelState'ler ile yapılmalıdır.**
