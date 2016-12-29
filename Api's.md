@@ -1,1 +1,104 @@
-d
+#BaseApi
+
+Api'ler genel olarak restful service'ler ile iletişim ve bussiness methodlar için kullanılır.Böylelikle Controller'ları kirletmemiş ,seperation of concern ilkesine uymuş oluruz.
+
+Api'lerin base sınıfı `BaseApi`'dir.Bu api nin görevi,request url'leri ayarlamak ve request methodları bazında kısayollar sağlamaktır.Ayrıca `fileupload` işlemi'de bu `api` icerisinde sağlanmaktadir
+
+
+###Constructor
+
+     constructor(bundle: IBundle, public controller?: string, private moduleId?: string)
+
+####Parametreler
+**bundle** : *IBundle* BuiltIn servisler'i barındıran bundle objesidir
+**controller** : *string* Server tarafta varsayilan hangi controller ile çalişacaksa onun adi verilmelidir.Zorunlu değildir.
+**moduleId** : *string* Bu Api cross origin şeklinde kullanılıyorsa moduleId zorunludur.`xDomPath`'de verilen domain key bilgisidir.Oluşacak sorguların absolute oluşmasını sağlar.
+
+###Methods
+**fileUpload :** Dosya upload etmek için kullanılan method.
+
+    fileUpload(file: IFileInfo, params?: any): ng.IPromise<IFileUploadResponseData> 
+
+####Parametreler
+file : *IFileInfo* Kullanıcı tarafından seçilen,server'a gönderilecek olan dosyanın bilgilerini barindiran obj.
+params : *any* Dosya stream ile birlikte server'a gönderilecek param bilgileri.
+
+Return Type : `Promise<IFileUploadResponseData>`  Server cache guid id bilgisi
+
+
+> **ÖNEMLİ** :  FileUpload şu şekilde çalışmaktadir.Dosya server'a gonderilip server'da cache'lenir.Cache key sonuc olarak client'a  döner.(`newUid`) .Modelin kayıt işlemi sırasında bu cache key ile birlikte server'a gönderilir.Server'da ilgili methodlar yardımıyla dosya key ile cache'den okunur ve ilgili yerlere kayit edilir.
+> 
+> NOT : Bu method server tarafinda [constants'da belirtilen endpoint](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/config/constants.ts#L31) url'sini call eder. (FileUpload)
+
+**get :** Get methodunu kullanarak restful service sorgusu ceker.3 farkli overload methodu vardir.
+
+    get<T extends IBaseModel>(options: IRequestOptions): ng.IPromise<T>;
+    get<T extends IBaseModel>(action: string, params?: any): ng.IPromise<T>;
+    get<T extends IBaseModel>(action: string, params?: any, cache?: boolean): ng.IPromise<T>;
+
+####Parametreler
+options: *IRequestOptions* Aşagida detayli aciklanmiştir.
+action : *string* Server tarafta call edecegi action adıdır.
+
+	this.get("kasaBilgileri");
+params : *any* Get sorgusu için verilen querystring param bilgisi
+
+	this.get("kasaBilgileri",{foo:"dummyParam"});
+
+cache : *boolean* Eger true verilirse,Get sorgusu sonucu cache'lenir.Cache key URL + params/payload bilgisidir.
+
+
+**post :** Post methodunu kullanarak restful service sorgusu ceker.3 farkli overload methodu vardır
+
+    post<T extends IBaseModel>(options: IRequestOptions): ng.IPromise<T>;
+    post<T extends {}>(action: string, data?: any): ng.IPromise<T>;
+    post<T extends {}>(action: string, data?: any, cache?: boolean): ng.IPromise<T>;
+
+####Parametreler
+options: *IRequestOptions* Aşagida detayli aciklanmiştir.
+action : *string* Server tarafta call edecegi action adıdır	
+data: *any* Post sorgusu için verilen payload bilgisi
+
+	this.post("kullaniciKaydet",{userName:"sercna.gurbuz"});
+
+cache : *boolean* Eger true verilirse,Post sorgusu sonucu cache'lenir.Cache key URL + params/payload bilgisidir.
+
+
+
+##IRequestOptions
+
+**url :** Sorgunun server hangi URL'yi call edecegi bilgisi
+
+    url?: string;
+
+**params :** GET methodu querystring bilgisi
+
+    params?: any;
+
+**data:** POST methodu payload bilgisi
+
+    data?: any;
+
+**controller :** Constructor'da tanımlanan varsayılan controller 'dan farkli bir controller'a sorgu cekmek istiyorsak bu property'i kullanilir.
+
+     controller?: string;
+
+**action :** Server tarafta call edecegi action adıdır.
+
+    action?: string;
+
+**cache :** Eger true verilirse,Post sorgusu sonucu cache'lenir.
+  
+    cache?: boolean;
+
+ **cacheType :** Cache storage bilgisi.`LocalStorage,SessionStorage,CacheStorage,CookieStorage` bilgilerini alabilir
+
+    cacheType?: CacherType;
+
+**cacheKey :** Cache key.Eger tanımlanmaz ise URL + params/payload şeklinde set edilecektir
+  
+    cacheKey?: string;
+ 
+**showSpinner :** Bu flag false set edilirse,sorgu esnasında ajax spinner gösterilmez.Varsayılan true
+
+    showSpinner?: boolean;
