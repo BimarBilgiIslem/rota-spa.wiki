@@ -40,7 +40,7 @@ i18n attr value degeri olarak key bilgisini veriyoruz
 [Localization](https://github.com/BimarBilgiIslem/rota-spa/wiki/Service%27ler#localization) service'ini inceleyebilirsiniz.
 
 
-#Dinamic resources
+#Dinamik resources
 
 Eger DB'den ilgili resource bilgilerini yüklemek isterseniz aşağıdaki şekilde `Resource`servisini inject edip extend edebilirsiniz.
 
