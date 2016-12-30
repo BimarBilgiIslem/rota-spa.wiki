@@ -18,6 +18,10 @@ Aşagidaki kod shell page'i (Header,Body,Footer) yükler.
 
     <ui-view name="shell"></ui-view>
 
+####Loading Icon
+
+Index page üzerine dosyalar yüklenirken infinite progress bar veya ajax loading icon ekleyebilirsiniz.Sadece container element'inin adını `progressBar` vermelisiniz.Dosyalar yüklenmesi bittikten sonra ilgili container DOM dan silinir.
+
 
 ##Global Environment Object
 
