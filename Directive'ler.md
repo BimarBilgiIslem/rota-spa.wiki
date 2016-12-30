@@ -766,7 +766,14 @@ degerlerini alabilir.
 
 ![enter image description here](https://dl.dropboxusercontent.com/u/31471810/coklufileupload.PNG)
 
-> **Önemli**:Bu directive'in datasi [IBaseListModel](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/interfaces.ts#L220)<> tipinde olmalidir
+> **Önemli**:Bu directive'in datasi [IBaseListModel](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/base/interfaces.ts#L220)<> tipinde olmalidir.Ayrıca model bilgisi `IFileModel`'den miras alinmali
+
+Örnek:
+
+	interface IEkliDosya extends IFileModel {}
+	...
+	ekliDosyalar : IBaseListModel<IEkliDosya>;
+	...
 
 ###Attributes
 **[accept :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtFileUpload.ts#L4)** [Attr] HTML [input accept](http://www.w3schools.com/TAGs/att_input_accept.asp) parametresidir
@@ -776,11 +783,11 @@ degerlerini alabilir.
 
     accept?: string;
 
-**[fileidProp :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiFileUpload.ts#L4)** [Attr] rtMultiFileUpload directive'nin ngModel bilgisindeki "*fileId*" ye karşilik gelen property bilgisi.
+**[fileidProp :](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiFileUpload.ts#L4)** [Attr] rtMultiFileUpload directive'nin ngModel bilgisindeki "*fileId*" ye karşilik gelen property bilgisi.Opsiyoneldir.Link üzerinden download olmasını istiyorsanız bu property zorunludur
 
      fileidProp?: string;
 
-**[downloadLink:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiFileUpload.ts#L9)** [Attr] Upload edilen dosyaları download etmek için sever tarafındaki url bilgisidir.
+**[downloadLink:](https://github.com/BimarBilgiIslem/rota-spa/blob/master/RotaTsFrameworkDemo/app/rota/directives/rtMultiFileUpload.ts#L9)** [Attr] Upload edilen dosyaları download etmek için sever tarafındaki url bilgisidir.Opsiyoneldir.Link üzerinden download olmasını istiyorsanız bu property zorunludur
 
     download-link="/api/tarifeApi/viewfile"
 şeklindeki bir tanımlamada,3 nolu id'li dosya linki üzerine tıklandiginda ;
@@ -804,13 +811,10 @@ degerlerini alabilir.
 ####Parametreler
 file:[ [IFileInfo](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/dialogs.interface.ts#L79) ] Upload edilen dosya
 
-*Retun Type: Promise ve datası [IFileUploadResponseData](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L34) tipinde olmalı*
+*Return Type: Promise ve datası [IFileUploadResponseData](https://github.com/BimarBilgiIslem/rota-spa/blob/818286e930909adb29d99bd41dcf9e2f17f56385/RotaTsFrameworkDemo/app/rota/services/common.interface.ts#L34) tipinde olmalı*
 
 
     onUploaded: (file: { file: IFileInfo }) => ng.IPromise<IFileUploadResponseData>;
-
-
-> Ayrıntılı bilgi için Dosya upload işlemleri kısmına göz atabilirsiniz
 
 ***
 
