@@ -86,6 +86,10 @@ Rota framework wiki sayfasına hoşgeldiniz. :1st_place_medal:
  - [CSS optimizasyonu](https://github.com/BimarBilgiIslem/rota-spa/wiki/Production#css-optimizasyonu)
 
 ###[Project & Item Templates -Code snippets](https://github.com/BimarBilgiIslem/rota-spa/wiki/Project-Item-Templates-&-Code-Snippets)
+
+ - [Project & Item Templates](https://github.com/BimarBilgiIslem/rota-spa/wiki/Project-Item-Templates-&-Code-Snippets#project--item-templates)
+ - [Code snippets](https://github.com/BimarBilgiIslem/rota-spa/wiki/Project-Item-Templates-&-Code-Snippets#code-snippets)
+
 		 
   
 
