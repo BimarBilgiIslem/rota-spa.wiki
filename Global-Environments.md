@@ -35,10 +35,10 @@ Rota framework'u server taraftan set edilen bazi konfigurasyon bilgilerine ihtiy
                 var globalSettings = {
                     appVersion: "1.0.0",
                     debugging: true,
-                    cacheBusting: "v=" +new Date()).getTime(),
+                    cacheBusting: "v=" +new Date().getTime(),
                     clientId: "ci_test",
                     authority: "https://www.facebook.login.com/...",
-                    allowAnonymousAccess: false,
+                    allowAnonymousAccess: true,
                     elmahLoggingEnabled: false,
                     reportViewerUrl: "/Reports/ReportViewer.aspx",
                     reportControllerUrl: "api/report",
