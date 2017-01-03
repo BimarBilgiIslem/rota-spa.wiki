@@ -19,10 +19,16 @@ urun.api.js dosyasi path  = `/app/admin/urun/urun.api.js`
 
     App.addController("urunController", UrunController, "urunApi");
 
-3 . adım olarak ilgili api'nin temsil edilecegi controller member değişkenini tanımlamamiz gerekiyor
+3 . adım olarak ilgili api'nin temsil edilecegi controller member değişkenini tanımlamamiz gerekiyor.
 
 	urunApi: IUrunApi;
 
+> **Önemli :** Controller member değişkenini tanımlarken camelCase kullanmalısınız.
+> 
+>     currentUser : IUser;
+>     App.addController("urunController", UrunController, "CurrentUser");
+
+  
 > edukkan uygulamasındaki [urun.controller](https://github.com/BimarBilgiIslem/rota-spa-demo/blob/master/RotaClientDemoApp/app/admin/urun/urun.controller.ts) dosyasina api ekleme ile ilgili göz atabilirsiniz.
 
 	
@@ -171,6 +177,7 @@ cache : *boolean* Eger true verilirse,Post sorgusu sonucu cache'lenir.Cache key 
 **showSpinner :** Bu flag false set edilirse,sorgu esnasında ajax spinner gösterilmez.Varsayılan true
 
     showSpinner?: boolean;
+
 ***
 #BaseCrudApi
 
